@@ -15,7 +15,7 @@ language, with Chinese captions and descriptions.
 | --- | --- |
 | Home | Floor greeting, CTA, printed lettering, all seven destinations, tooltips, loading and unavailable-device messages |
 | About | Nine essay paragraphs against the approved English; education dates, qualifications, both scholarships and QS 2027 rankings; contact and focus areas |
-| Work | Exactly five projects, flagship first; statuses, summaries, tags and dynamic filter counts |
+| Work | Exactly six projects, product flagship first and SHING CIVITAS last; statuses, summaries, tags and dynamic filter counts |
 | Life | Four activities, ten hiking regions, five photos, captions and June 2024 sketch date |
 | Adapt to China | Live vs testing features; 61/40/31/10 directory snapshot; six orders and about RMB 1,000, dated October 2026; both consented testimonials marked as translations; service and AI limits |
 | Meetfolio | Local-first workflow; optional AI provider; microphone-session and signed-release validation caveats |

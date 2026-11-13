@@ -7,7 +7,7 @@ export function ProjectCard({ project, headingLevel = 3 }: { project: Project; h
   const H = `h${headingLevel}` as 'h2' | 'h3';
   return (
     <a
-      className={`card${project.featured ? ' card--featured' : ''}`}
+      className={`card${project.featured ? ' card--featured' : ''}${project.slug === 'shing-civitas' ? ' card--research' : ''}`}
       href={`/work/${project.slug}/`}
       style={{ '--accent': project.accentInk } as CSSProperties}
     >
@@ -25,7 +25,7 @@ export function ProjectCard({ project, headingLevel = 3 }: { project: Project; h
           ))}
         </div>
         <span className="card__more">
-          {project.featured ? 'Read the flagship case study' : 'Read the case study'} <span aria-hidden="true">→</span>
+          {project.featured ? 'Read the flagship case study' : project.slug === 'shing-civitas' ? 'Open the research case study' : 'Read the case study'} <span aria-hidden="true">→</span>
         </span>
       </div>
       <div className={`card__art${project.cardArt?.kind === 'screenshot' ? ' card__art--shot' : ''}`} aria-hidden="true">

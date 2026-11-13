@@ -1,6 +1,6 @@
 # Martin Zhong — Pool Portfolio
 
-Martin Zhong's personal portfolio. The homepage is an interactive WebGL swimming pool: branded cushions lead to five case studies, a paper boat leads to About, a swim ring leads to Life, and a few small toys drift around for company.
+Martin Zhong's personal portfolio. The homepage is an interactive WebGL swimming pool: branded cushions lead to five case studies, a glass sphere leads to the SHING CIVITAS research case, a paper boat leads to About, a swim ring leads to Life, and a few small toys drift around for company.
 
 Built with React (static rendering), TypeScript, esbuild and Three.js. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it works, [docs/MOBILE_TESTING.md](docs/MOBILE_TESTING.md) for testing on a real phone, [docs/INCIDENTS.md](docs/INCIDENTS.md) for known failures, and [AGENTS.md](AGENTS.md) for contribution rules.
 
@@ -41,7 +41,7 @@ The browser scripts need Chromium once (`npx playwright install chromium`) and a
 
 ```text
 src/
-  pages/        Home, About, Work, Life, 404 and the five case studies
+  pages/        Home, About, Work, Life, 404 and the six case studies
   components/   Document layout, cards, case-study parts
   data/         All editable content
   pool/         The WebGL pool: engine, shaders, floats, layout
@@ -59,7 +59,7 @@ docs/           Architecture notes, design references, screenshots
 - `src/data/locales/`: reviewed Simplified Chinese copy, including the shared pool catalog. See [docs/LOCALIZATION.md](docs/LOCALIZATION.md) for bilingual authoring and QA.
 - `src/data/about.ts`: strengths, Life activities, photos, hiking regions and the About collage images.
 - `scripts/fixtures/about-story.md`: Martin's approved About essay. Edit it, then run `node scripts/gen-story.mjs` to regenerate `src/data/story.ts`.
-- `src/data/projects.ts`: the five projects and their card text.
+- `src/data/projects.ts`: the six projects and their card text; `src/data/shing.ts` holds the SHING CIVITAS page copy.
 - `src/data/testimonials.ts`: the two authorised excerpts. `consent: false` stops one rendering.
 - `src/data/artifacts.ts`: optional medical booklet originals.
 - `src/pool/layout.ts`: where each float and toy sits, in landscape and portrait.

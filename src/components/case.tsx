@@ -8,6 +8,7 @@ export const statusClass = (s: StatusLabel) =>
     'Open-source desktop project': 'status--oss',
     'Client prototype': 'status--client',
     'Research-stage project': 'status--research',
+    'Independent research project': 'status--study',
   })[s];
 
 export function Status({ s }: { s: StatusLabel }) {
