@@ -23,6 +23,10 @@ export interface BuiltObject {
   maxTilt: number;
   /** per-frame idle life: hover is 0…1, drift is the float's speed */
   animate?(time: number, hover: number, drift: number): void;
+  /** a round hit target (centre height and radius), instead of the default cylinder */
+  hitSphere?: { y: number; radius: number };
+  /** told the float's on-screen diameter in device pixels, to pick a texture size */
+  fit?(devicePx: number): void;
 }
 
 const disposables: { dispose(): void }[] = [];
@@ -316,6 +320,191 @@ function swimRing(locale: Locale = 'en'): BuiltObject {
 }
 
 /* ------------------------------------------------------------- */
+/* SHING CIVITAS — a glass sphere holding a voxel island            */
+/* ------------------------------------------------------------- */
+/**
+ * Baked, not modelled: the sphere is a pre-rendered transparent sprite
+ * (public/assets/shing-civitas/) on one camera-facing quad, so it adds no pass
+ * and no per-pixel loop to the water. The quad's shader finds where each view
+ * ray meets the real sphere and writes that depth, so floats in front still hide
+ * it. Below the waterline it writes the depth of the water surface instead and
+ * tints the sprite, which is what lets the submerged cone show through the
+ * opaque water. Its waterline rings are drawn on the same quad.
+ * An invisible proxy sphere (layer 1) gives FloatShadows its soft floor shadow;
+ * it has no footprint, because the quad draws its own meniscus and rings.
+ */
+const SPHERE_R = 0.31;
+/** waterline 0.5 R below the centre: only the dark underside of the cone is wet */
+const SPHERE_CENTRE = SPHERE_R * 0.5;
+/** the sprite's sphere fills 92.3% of the image (24° camera at 5.2 R) */
+const SPRITE_HALF = 1.085;
+/** the quad reaches past the sphere to carry the ripple rings */
+const QUAD_HALF = 1.75;
+const SPRITES: [string, number][] = [
+  ['small', 96],
+  ['small', 160],
+  ['pool', 320],
+  ['pool', 480],
+  ['pool', 640],
+];
+
+const sphereVert = /* glsl */ `
+uniform float centreY, radius, quadHalf, lift;
+varying vec2 vLocal;
+varying vec3 vWorld, vCentre;
+varying float vR, vWater;
+void main() {
+  // Billboard: ignore the holder's rocking, keep its position and scale.
+  vec3 origin = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+  float s = length(modelMatrix[0].xyz);
+  vec3 c = origin + vec3(0.0, (centreY + lift) * s, 0.0);
+  vec3 f = normalize(cameraPosition - c);
+  vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), f));
+  vec3 up = cross(f, right);
+  float R = radius * s;
+  vec3 p = c + (position.x * right + position.y * up) * R * quadHalf;
+  vLocal = position.xy;
+  vWorld = p;
+  vCentre = c;
+  vR = R;
+  vWater = origin.y;
+  gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+}`;
+
+const sphereFrag = /* glsl */ `
+uniform mat4 projectionMatrix;
+uniform sampler2D map;
+uniform float ready, quadHalf, spriteHalf, time;
+uniform vec3 tint;
+varying vec2 vLocal;
+varying vec3 vWorld, vCentre;
+varying float vR, vWater;
+float depthOf(vec3 p) {
+  vec4 clip = projectionMatrix * viewMatrix * vec4(p, 1.0);
+  return clip.z / clip.w * 0.5 + 0.5;
+}
+float ring(float d, float r, float w) { return 1.0 - smoothstep(0.0, w, abs(d - r)); }
+void main() {
+  vec3 ro = cameraPosition;
+  vec3 rd = normalize(vWorld - ro);
+  vec3 oc = ro - vCentre;
+  float b = dot(oc, rd);
+  float disc = b * b - dot(oc, oc) + vR * vR;
+  bool hit = disc > 0.0;
+  float tHit = hit ? -b - sqrt(disc) : -b;
+  vec3 P = ro + rd * tHit;
+
+  vec2 uv = vLocal * quadHalf / spriteHalf * 0.5 + 0.5;
+  vec4 col = vec4(0.0);
+  if (uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) col = texture2D(map, uv) * ready;
+
+  // Seen through the water: tinted 55% towards the pool's blue.
+  float wet = smoothstep(vWater + 0.002, vWater - 0.006, P.y);
+  col.rgb = mix(col.rgb, tint * col.a, 0.55 * wet);
+  col *= 1.0 - 0.08 * wet;
+  // A thin bright meniscus where the glass meets the water.
+  float meniscus = (1.0 - smoothstep(0.0, 0.0045, abs(P.y - vWater))) * (hit ? 1.0 : 0.0);
+  col.rgb += vec3(0.9, 0.98, 1.0) * meniscus * 0.55 * col.a;
+
+  // Ripples on the water: three rings spreading from the waterline, the near
+  // arc bright and the far arc faint.
+  float tw = (vWater - ro.y) / rd.y;
+  vec3 W = ro + rd * tw;
+  vec2 fromC = W.xz - vCentre.xz;
+  float d = length(fromC) / (vR * 0.866);
+  float front = dot(normalize(fromC + 1e-5), normalize(ro.xz - vCentre.xz));
+  float rings = ring(d, 1.03, 0.035) * 0.9;
+  for (int k = 0; k < 3; k++) {
+    float phase = fract(time * 0.16 + float(k) / 3.0);
+    rings += ring(d, 1.08 + phase * 0.62, 0.03 + phase * 0.03) * pow(1.0 - phase, 1.4) * 0.75;
+  }
+  rings *= mix(0.18, 1.0, smoothstep(-0.35, 0.65, front)) * step(1.0, d + 0.06);
+  bool ringInFront = !hit || tw < tHit || P.y < vWater;
+  float ra = ringInFront ? clamp(rings, 0.0, 1.0) * 0.55 : 0.0;
+  col = vec4(mix(col.rgb, vec3(1.0), ra), col.a + ra * (1.0 - col.a));
+  if (col.a < 0.004) discard;
+
+  // Above water, the sphere's own surface; below it, the water surface (lifted
+  // a little over the swell), so the water mesh never hides what it covers.
+  vec3 surface = hit && P.y >= vWater ? P : ro + rd * ((vWater + 0.03 - ro.y) / rd.y);
+  gl_FragDepth = depthOf(surface);
+  gl_FragColor = col;
+}`;
+
+function glassSphere(): BuiltObject {
+  const group = new THREE.Group();
+  const loader = new THREE.TextureLoader();
+  const material = track(
+    new THREE.ShaderMaterial({
+      uniforms: {
+        map: { value: null },
+        ready: { value: 0 },
+        centreY: { value: SPHERE_CENTRE },
+        radius: { value: SPHERE_R },
+        quadHalf: { value: QUAD_HALF },
+        spriteHalf: { value: SPRITE_HALF },
+        lift: { value: 0 },
+        time: { value: 0 },
+        tint: { value: new THREE.Color(0.16, 0.59, 0.8) },
+      },
+      vertexShader: sphereVert,
+      fragmentShader: sphereFrag,
+      transparent: true,
+      premultipliedAlpha: true,
+      depthWrite: false,
+    }),
+  );
+  const quad = new THREE.Mesh(track(new THREE.PlaneGeometry(2, 2)), material);
+  quad.frustumCulled = false;
+  quad.userData.noShadow = true;
+  group.add(quad);
+
+  // The floor shadow only: never drawn by the main camera, no footprint in the water.
+  const shade = new THREE.DataTexture(new Uint8Array([255, 255, 255, 235]), 1, 1);
+  shade.needsUpdate = true;
+  track(shade);
+  const proxy = mesh(track(new THREE.SphereGeometry(SPHERE_R, 40, 24)), track(new THREE.MeshBasicMaterial({ color: '#1f5d73', map: shade })), 0, SPHERE_CENTRE, 0);
+  proxy.layers.set(1);
+  proxy.userData.shadowOnly = true;
+  group.add(proxy);
+
+  let current = '';
+  const fit = (devicePx: number) => {
+    const need = devicePx / 0.923;
+    const [kind, size] = SPRITES.find(([, s]) => s >= need) ?? SPRITES[SPRITES.length - 1];
+    const src = `/assets/shing-civitas/sphere-${kind}-${size}.webp`;
+    if (src === current) return;
+    current = src;
+    loader.load(src, (texture) => {
+      if (current !== src) return texture.dispose();
+      texture.premultiplyAlpha = true;
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.anisotropy = 4;
+      texture.needsUpdate = true;
+      const old = material.uniforms.map.value as THREE.Texture | null;
+      material.uniforms.map.value = track(texture);
+      material.uniforms.ready.value = 1;
+      old?.dispose();
+    });
+  };
+
+  return {
+    group,
+    radius: SPHERE_R * 0.92,
+    top: SPHERE_CENTRE + SPHERE_R,
+    mass: 1.6,
+    // A sphere rocks without changing shape; the billboard ignores tilt anyway.
+    maxTilt: 0.05,
+    hitSphere: { y: SPHERE_CENTRE, radius: SPHERE_R * 1.02 },
+    fit,
+    animate(time, hover) {
+      material.uniforms.time.value = time;
+      material.uniforms.lift.value = hover * 0.035;
+    },
+  };
+}
+
+/* ------------------------------------------------------------- */
 /* Rubber ducks                                                     */
 /* ------------------------------------------------------------- */
 type Accessory = 'sunglasses' | 'sunhat';
@@ -550,6 +739,7 @@ export const builders: Record<PoolObjectId, (locale?: Locale) => BuiltObject> = 
   abtrace: (locale) => brandFloat('abtrace', locale),
   'supplier-document-intelligence': (locale) => brandFloat('document-ai', locale),
   fanscope: (locale) => brandFloat('fanscope', locale),
+  'shing-civitas': glassSphere,
   about: paperBoat,
   life: swimRing,
 };

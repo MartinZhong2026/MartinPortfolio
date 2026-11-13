@@ -8,8 +8,8 @@ import { createHash } from 'node:crypto';
 import { root, dist } from './lib.mjs';
 
 const origin = 'https://martin.adapttochina.com';
-export const paths = ['/', '/about/', '/work/', '/life/', ...['adapt-to-china', 'meetfolio', 'abtrace', 'supplier-document-intelligence', 'fanscope'].map(s => `/work/${s}/`), '/404'];
-const catalogs = await Promise.all(['zh-CN', 'pool.zh-CN'].map(name => readFile(join(root, `src/data/locales/${name}.json`), 'utf8').then(JSON.parse)));
+export const paths = ['/', '/about/', '/work/', '/life/', ...['adapt-to-china', 'meetfolio', 'abtrace', 'supplier-document-intelligence', 'fanscope', 'shing-civitas'].map(s => `/work/${s}/`), '/404'];
+const catalogs = await Promise.all(['zh-CN', 'pool.zh-CN', 'shing.zh-CN'].map(name => readFile(join(root, `src/data/locales/${name}.json`), 'utf8').then(JSON.parse)));
 const messages = Object.assign({}, ...catalogs);
 const reviewed = new Set([...Object.values(messages), '中文', 'EN']);
 const normalize = text => text.replace(/\s+/g, ' ').trim();
@@ -55,8 +55,8 @@ for (const path of paths) {
   if (path.startsWith('/work/') && path !== '/work/') assert.equal((html.match(/>当前进展与边界</g) ?? []).length, 1);
 }
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
-assert.equal((sitemap.match(/<loc>/g) ?? []).length, 18);
-assert.equal((sitemap.match(/hreflang="zh-Hans"/g) ?? []).length, 18);
+assert.equal((sitemap.match(/<loc>/g) ?? []).length, 20);
+assert.equal((sitemap.match(/hreflang="zh-Hans"/g) ?? []).length, 20);
 assert(!sitemap.includes('pages.dev') && !sitemap.includes('/404'));
 assert((await readFile(join(dist, 'robots.txt'), 'utf8')).includes(`Sitemap: ${origin}/sitemap.xml`));
 for (const file of ['noto-serif-sc.woff2', 'licenses/NotoSerifSC-OFL.txt']) await stat(join(dist, 'fonts', file));
@@ -79,4 +79,4 @@ try {
   assert(localizeHtml('<p>Home</p><script>const Home = "Home";</script>').includes('<p>首页</p>'));
   assert(localizeHtml('<script>const Home = "Home";</script>').includes('const Home = "Home";'));
 } finally { await rm(bundle, { force: true }); }
-console.log('✓ 20 localized documents: reviewed copy, language, reciprocal SEO, routes, limits, font, redirects, sitemap and missing-translation build gate');
+console.log(`✓ ${paths.length * 2} localized documents: reviewed copy, language, reciprocal SEO, routes, limits, font, redirects, sitemap and missing-translation build gate`);

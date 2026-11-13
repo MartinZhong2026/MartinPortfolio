@@ -10,7 +10,7 @@ Static HTML is generated at build time by React, then enhanced in the browser. T
 
 ## Stack
 
-- React 19 for server rendering; one hydrated island (the pool)
+- React 19 for server rendering; two hydrated islands: the pool, and the SHING CIVITAS twin-world switch (`src/client/shing/`)
 - TypeScript, esbuild, plain CSS
 - Three.js r184 for the pool
 - Playwright for browser tests
@@ -23,7 +23,7 @@ Do not add dependencies without a clear reason. Fonts are self-hosted files, not
 | Path | What it holds |
 | --- | --- |
 | `src/pages/pages.tsx` | Home, Work, About, Life, 404 |
-| `src/pages/cases/` | The five case studies |
+| `src/pages/cases/` | The six case studies (SHING CIVITAS is a standalone stage) |
 | `src/components/` | Layout (document, header, footer), cards, case-study parts |
 | `src/data/` | All editable content: site, projects, about, testimonials, artifacts |
 | `src/ssg/render.tsx` | The route table |
@@ -115,8 +115,8 @@ Read the Pool section of [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before cha
 
 ## Do not regress
 
-- All routes: `/`, `/about/`, `/work/`, `/life/`, the five `/work/<slug>/` pages, 404, and the `/contact` redirect.
-- Exactly five projects, flagship first. Do not add a sixth.
+- All routes: `/`, `/about/`, `/work/`, `/life/`, the six `/work/<slug>/` pages, 404, and the `/contact` redirect.
+- Exactly six projects: Adapt to China (product flagship) first, SHING CIVITAS (research flagship) last. Its numbers come only from the verified research facts; keep `scripts/check-content.mjs` guardrails passing.
 - "Martin Zhong" centred on the pool floor with "welcome to my world" beneath, refracted but readable, with no float or duck resting on it.
 - Project branding and clickable floats, plus a matching real link for every float.
 - The no-JavaScript and no-WebGL pool, `prefers-reduced-motion`, keyboard focus and skip link.

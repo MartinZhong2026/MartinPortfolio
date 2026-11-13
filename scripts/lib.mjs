@@ -20,7 +20,7 @@ export async function buildSite({ dev = false, log = true } = {}) {
   // 1) Client JS (code-split: three.js lands in its own lazy chunk)
   const client = await build({
     absWorkingDir: root,
-    entryPoints: { home: 'src/client/home.tsx', site: 'src/client/site.ts' },
+    entryPoints: { home: 'src/client/home.tsx', site: 'src/client/site.ts', shing: 'src/client/shing.tsx' },
     bundle: true,
     splitting: true,
     format: 'esm',
@@ -74,7 +74,7 @@ export async function buildSite({ dev = false, log = true } = {}) {
     return rel(resolve(root, hit[0]));
   };
   const cssFile = rel(resolve(root, outputs(css.metafile).find(([f]) => f.endsWith('.css'))[0]));
-  const scripts = { home: entryFile('client/home.tsx'), site: entryFile('client/site.ts') };
+  const scripts = { home: entryFile('client/home.tsx'), site: entryFile('client/site.ts'), shing: entryFile('client/shing.tsx') };
 
   const mod = await import(pathToFileURL(ssgOut).href + `?t=${Date.now()}`);
   const { routes, renderRoute, site } = mod;
@@ -85,7 +85,9 @@ export async function buildSite({ dev = false, log = true } = {}) {
       css: cssFile,
       scripts: [scripts[route.entry]],
       // The pool letters its floor with Piedra and Geo before first paint.
-      preload: route.meta.locale === 'zh' ? ['/fonts/noto-serif-sc.woff2', ...(route.entry === 'home' ? ['/fonts/piedra.woff2'] : [])] : route.entry === 'home' ? ['/fonts/piedra.woff2', '/fonts/geo.woff2'] : ['/fonts/special-elite.woff2', '/fonts/piedra.woff2'],
+      preload: route.entry === 'shing'
+        ? [...(route.meta.locale === 'zh' ? ['/fonts/noto-serif-sc.woff2'] : []), '/fonts/piedra.woff2', '/fonts/cherry-cream-soda.woff2', '/fonts/special-elite.woff2']
+        : route.meta.locale === 'zh' ? ['/fonts/noto-serif-sc.woff2', ...(route.entry === 'home' ? ['/fonts/piedra.woff2'] : [])] : route.entry === 'home' ? ['/fonts/piedra.woff2', '/fonts/geo.woff2'] : ['/fonts/special-elite.woff2', '/fonts/piedra.woff2'],
     });
     if (dev) html = html.replace('</body>', `<script>${LIVE_RELOAD}</script></body>`);
     const file = join(dist, route.file);

@@ -12,6 +12,8 @@ import { Meetfolio } from '../pages/cases/Meetfolio';
 import { AbTrace } from '../pages/cases/AbTrace';
 import { SupplierDocAI } from '../pages/cases/SupplierDocAI';
 import { FanScope } from '../pages/cases/FanScope';
+import { ShingCivitas } from '../pages/cases/ShingCivitas';
+import { TwinWorlds } from '../client/shing/TwinWorlds';
 import { PoolStage } from '../pool/PoolStage';
 import { projectBySlug, projects, type ProjectSlug } from '../data/projects';
 import { localizeHtml } from './localize';
@@ -24,11 +26,11 @@ export interface Route {
   /** output file relative to dist */
   file: string;
   /** which client entry the page needs */
-  entry: 'home' | 'site';
+  entry: 'home' | 'site' | 'shing';
   render: (locale: Locale) => ReactElement;
 }
 
-const caseComponents: Record<ProjectSlug, () => ReactElement> = {
+const caseComponents: Record<Exclude<ProjectSlug, 'shing-civitas'>, () => ReactElement> = {
   'adapt-to-china': AdaptToChina,
   meetfolio: Meetfolio,
   abtrace: AbTrace,
@@ -61,14 +63,19 @@ const englishRoutes: Route[] = [
     render: () => <Work />,
   },
   ...projects.map<Route>((p) => {
-    const C = caseComponents[p.slug];
     const proj = projectBySlug(p.slug);
-    return {
-      meta: { path: `/work/${p.slug}/`, title: `${proj.title} — Martin Zhong`, description: proj.seoDescription },
-      file: `work/${p.slug}/index.html`,
-      entry: 'site',
-      render: () => <C />,
-    };
+    const meta = { path: `/work/${p.slug}/`, title: `${proj.title} — Martin Zhong`, description: proj.seoDescription };
+    // SHING CIVITAS is a standalone stage with its own hydrated island.
+    if (p.slug === 'shing-civitas') {
+      return {
+        meta: { ...meta, immersive: true, bodyClass: 'page-sc' },
+        file: `work/${p.slug}/index.html`,
+        entry: 'shing',
+        render: (locale) => <ShingCivitas islandHtml={renderToString(<TwinWorlds locale={locale} />)} />,
+      };
+    }
+    const C = caseComponents[p.slug];
+    return { meta, file: `work/${p.slug}/index.html`, entry: 'site', render: () => <C /> };
   }),
   {
     meta: {

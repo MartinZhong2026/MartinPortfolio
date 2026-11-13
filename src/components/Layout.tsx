@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { nav, site } from '../data/site';
 import { englishPath, localizedPath, type Locale } from '../data/localization';
+import { shingCopy } from '../data/shing';
 
 export interface PageMeta {
   locale?: Locale;
@@ -11,6 +12,8 @@ export interface PageMeta {
   bodyClass?: string;
   /** set false for 404 */
   index?: boolean;
+  /** a standalone stage (SHING CIVITAS) with its own top bar instead of the site header */
+  immersive?: boolean;
 }
 
 export interface Assets {
@@ -40,7 +43,7 @@ export function Document({ meta, assets, children }: { meta: PageMeta; assets: A
           <link rel="alternate" hrefLang="x-default" href={`${site.origin}${basePath}`} />
         </>}
         {meta.index === false && <meta name="robots" content="noindex" />}
-        <meta name="theme-color" content="#f6f2ea" />
+        <meta name="theme-color" content={meta.immersive ? '#0b2a44' : '#f6f2ea'} />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
         <meta property="og:locale:alternate" content={locale === 'zh' ? 'en_US' : 'zh_CN'} />
@@ -63,7 +66,7 @@ export function Document({ meta, assets, children }: { meta: PageMeta; assets: A
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Header path={basePath} locale={locale} />
+        {meta.immersive ? <StageHeader path={basePath} locale={locale} /> : <Header path={basePath} locale={locale} />}
         <main id="main">{children}</main>
         <Footer />
       </body>
@@ -93,6 +96,40 @@ export function Header({ path, locale = 'en' }: { path: string; locale?: Locale 
           <span aria-hidden="true">/</span>
           <a href={path} hrefLang="en" lang="en" data-language="en" aria-current={locale === 'en' ? 'true' : undefined} aria-label="Switch to English">EN</a>
         </nav>
+      </div>
+    </header>
+  );
+}
+
+function LanguageSwitch({ path, locale }: { path: string; locale: Locale }) {
+  return (
+    <nav className="language-switch" data-language-switch="" aria-label={locale === 'zh' ? '切换语言' : 'Language'}>
+      <a href={localizedPath(path, 'zh')} hrefLang="zh-Hans" lang="zh-Hans" data-language="zh" aria-current={locale === 'zh' ? 'true' : undefined} aria-label="切换为中文">中文</a>
+      <span aria-hidden="true">/</span>
+      <a href={path} hrefLang="en" lang="en" data-language="en" aria-current={locale === 'en' ? 'true' : undefined} aria-label="Switch to English">EN</a>
+    </nav>
+  );
+}
+
+/** The immersive case page's top bar: back to the pool, its three chapters, reading mode, language. */
+export function StageHeader({ path, locale = 'en' }: { path: string; locale?: Locale }) {
+  return (
+    <header className="sc-top">
+      <a className="sc-pill" href="/" aria-label="Back to the pool">
+        <span aria-hidden="true">←</span> <span className="sc-pill__word">Pool</span>
+      </a>
+      <nav className="sc-steps" aria-label="Chapters">
+        {shingCopy.steps.map((s) => (
+          <a key={s.id} href={`#${s.id}`} data-step={s.id}>
+            {s.label}
+          </a>
+        ))}
+      </nav>
+      <div className="sc-top__end">
+        <button type="button" className="sc-mode" data-reading-toggle="" aria-pressed="false" hidden>
+          Reading mode
+        </button>
+        <LanguageSwitch path={path} locale={locale} />
       </div>
     </header>
   );

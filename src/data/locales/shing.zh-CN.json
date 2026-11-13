@@ -1,0 +1,17 @@
+{
+  "Automatic family sharing": "自动家庭分食",
+  "Automatic family sharing: on": "自动家庭分食：开",
+  "Automatic family sharing: off": "自动家庭分食：关",
+  "Automatic family sharing in the right-hand world": "右侧世界的自动家庭分食",
+  "Drag or press to switch": "拖动或按下即可切换",
+  "Shown with the rule off": "当前展示：规则已关闭",
+  "Both worlds share food automatically, so they stay the same world.": "两个世界都在自动分食，所以它们仍是同一个世界。",
+  "The right-hand world has the rule off. The recorded differences are below.": "右侧世界的规则已关闭，记录到的差异见下方。",
+  "Illustrative render: the world with automatic family sharing on.": "示意渲染：开启自动家庭分食的世界。",
+  "Illustrative render: the same world, with automatic family sharing on.": "示意渲染：同一个世界，开启自动家庭分食。",
+  "Illustrative render: the same world, with automatic family sharing off.": "示意渲染：同一个世界，关闭自动家庭分食。",
+  "Illustrative render": "示意渲染",
+  "Dotted arcs: food the engine moves between family members.": "虚线弧：引擎在家人之间自动转移的食物。",
+  "Sharing on": "分食：开",
+  "Sharing off": "分食：关"
+}

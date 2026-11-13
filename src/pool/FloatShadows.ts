@@ -45,7 +45,7 @@ export class FloatShadows {
     this.haloScratch = new THREE.WebGLRenderTarget(96, 60, { ...options, type: THREE.HalfFloatType });
 
     for (const root of roots) root.traverse((node) => {
-      if (!(node instanceof THREE.Mesh) || (node.material as THREE.Material).visible === false) return;
+      if (!(node instanceof THREE.Mesh) || (node.material as THREE.Material).visible === false || node.userData.noShadow) return;
       const source = node.material as THREE.MeshPhysicalMaterial;
       const map = source.map ?? null;
       const shadowMat = new THREE.ShaderMaterial({
@@ -70,13 +70,15 @@ export class FloatShadows {
           gl_FragColor=vec4(pow(c.rgb*tint,vec3(1./2.2)),1.); }`,
         side: THREE.DoubleSide, depthTest: false, depthWrite: false,
       });
-      const proxies = [new THREE.Mesh(node.geometry, shadowMat), new THREE.Mesh(node.geometry, footMat)];
+      // A float that draws its own waterline (the glass sphere) casts a shadow only.
+      const shadowOnly = !!node.userData.shadowOnly;
+      const proxies = shadowOnly ? [new THREE.Mesh(node.geometry, shadowMat)] : [new THREE.Mesh(node.geometry, shadowMat), new THREE.Mesh(node.geometry, footMat)];
       for (const proxy of proxies) {
         proxy.matrixAutoUpdate = false;
         proxy.frustumCulled = false;
       }
       this.scene.add(proxies[0]);
-      this.footprintScene.add(proxies[1]);
+      if (!shadowOnly) this.footprintScene.add(proxies[1]);
       this.entries.push({ source: node, proxies });
       this.materials.push(shadowMat, footMat);
     });

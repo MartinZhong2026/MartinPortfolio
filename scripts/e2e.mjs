@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 
 const server = await startServer({ port: 0 });
 const origin = `http://127.0.0.1:${server.address().port}`;
-const slugs = ['adapt-to-china', 'meetfolio', 'abtrace', 'supplier-document-intelligence', 'fanscope'];
+const slugs = ['adapt-to-china', 'meetfolio', 'abtrace', 'supplier-document-intelligence', 'fanscope', 'shing-civitas'];
 const places = ['about', 'life'];
 const results = [];
 let browser;
@@ -27,13 +27,19 @@ const sampleWater = async page => {
     const {x,y,width:w,height:h} = frame;
     // Open water away from the floats and the name.
     const portrait = h > w;
-    const water = portrait ? mean(x+w*.3,y+h*.74,w*.16,h*.05) : mean(x+w*.42,y+h*.3,w*.16,h*.06);
-    // Brightness spread of open water just above the name. Neon caustics are
-    // bright cyan, not white, so a white-pixel count misses them; this does not.
-    // Measured: neon build 60, reference image 46, current water 33-37.
-    const d = g.getImageData((x+w*.3)*dpr,(y+h*.29)*dpr,w*.4*dpr,h*.1*dpr).data;
+    // Landscape: right of the glass sphere, which holds the top-middle slot.
+    // On the build before the sphere this patch read 148-156 (the old patch 131-135).
+    const water = portrait ? mean(x+w*.3,y+h*.74,w*.16,h*.05) : mean(x+w*.64,y+h*.27,w*.14,h*.05);
+    // Brightness spread of open water just above the name, either side of the
+    // sphere. Neon caustics are bright cyan, not white, so a white-pixel count
+    // misses them; this does not. Measured: neon build 60, reference image 46,
+    // current water 33-37. On the build before the sphere, these two strips read
+    // 45.4-46.9 where the old single strip read 45.3-47.4 (SwiftShader).
     const lumas = [];
-    for (let i=0;i<d.length;i+=4) lumas.push(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]);
+    for (const sx of [.22,.62]) {
+      const d = g.getImageData((x+w*sx)*dpr,(y+h*.29)*dpr,w*.16*dpr,h*.1*dpr).data;
+      for (let i=0;i<d.length;i+=4) lumas.push(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]);
+    }
     const avg = lumas.reduce((a,b)=>a+b,0)/lumas.length;
     const spread = Math.sqrt(lumas.reduce((a,b)=>a+(b-avg)**2,0)/lumas.length);
     // Dark ink: the darkest small patch across the centre of the pool.

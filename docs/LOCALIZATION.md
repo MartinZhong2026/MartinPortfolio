@@ -1,7 +1,7 @@
 # English and Simplified Chinese
 
 The same static React pages produce English at the existing URLs and Simplified
-Chinese under `/zh/`. All five project slugs are unchanged. `/zh/404.html` is the
+Chinese under `/zh/`. All six project slugs are unchanged. `/zh/404.html` is the
 nearest error page for unknown Chinese paths on Cloudflare Pages; the local
 preview server mirrors that behaviour. Both `/contact` and `/zh/contact` redirect
 to the corresponding About contact section.
@@ -35,6 +35,12 @@ unchanged. Only the pool catalog, not the essay or case-study catalog or parse5,
 ships in browser JavaScript. The dynamic project count uses a Chinese count
 format in the existing filter enhancement.
 
+The SHING CIVITAS twin-world switch (`#sc-island`) is the second hydrated
+island and follows the same pattern: `shing.zh-CN.json` is its own small
+catalog, `localizeHtml` skips the island, and `check-localization` treats that
+catalog as reviewed copy. The font subset script reads all three catalogs; the
+superscripts in p-values (10⁻⁷) are drawn by JetBrains Mono, not Noto Serif SC.
+
 Chinese testimonials are faithful translations of the two consented excerpts,
 with a visible translation note. Revoking consent removes them in both languages.
 Original product screenshots and logos remain authentic evidence; their visible
@@ -66,7 +72,7 @@ copy are localized, with `en_US` / `zh_CN` Open Graph locales.
 Chinese pages use a separate pool capture, `og-zh.png` (regenerate with
 `node scripts/capture-og.mjs --zh`), keeping the existing English share image.
 `sitemap.xml`
-includes 18 indexable URLs with reciprocal language alternates. The two error
+includes 20 indexable URLs with reciprocal language alternates. The two error
 pages are `noindex` and excluded from the sitemap and canonical alternates.
 The `pages.dev` deployment remains accessible and points at the preferred domain
 through metadata; no domain or hosting setting is changed by this work.

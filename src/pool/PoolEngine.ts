@@ -88,7 +88,7 @@ const { halfX: W, halfZ: L, depth: D, rimH: RIM, coping: COPING } = POOL;
 
 /**
  * Real-time pool: heightfield water simulation on the GPU, caustics, a
- * ray-traced tiled interior, a tiled deck, seven linked floats and a few small toys.
+ * ray-traced tiled interior, a tiled deck, eight linked floats and a few small toys.
  * All state lives here; React only mounts it and draws DOM labels.
  */
 export class PoolEngine {
@@ -404,11 +404,12 @@ export class PoolEngine {
       const holder = new THREE.Group();
       holder.add(built.group);
       if (id) {
+        const round = built.hitSphere;
         const hit = new THREE.Mesh(
-          new THREE.CylinderGeometry(built.radius * 1.12, built.radius * 1.12, built.top + 0.16, 24),
+          round ? new THREE.SphereGeometry(round.radius, 24, 16) : new THREE.CylinderGeometry(built.radius * 1.12, built.radius * 1.12, built.top + 0.16, 24),
           new THREE.MeshBasicMaterial({ visible: false }),
         );
-        hit.position.y = built.top / 2;
+        hit.position.y = round ? round.y : built.top / 2;
         hit.userData.id = id;
         holder.add(hit);
         this.hits.push(hit);
@@ -750,6 +751,16 @@ export class PoolEngine {
         o.yaw = slot.yaw + (portrait ? Math.PI / 2 : 0);
         o.scale = slot.size;
       }
+    }
+    // Baked floats pick the texture size that matches how large they appear.
+    const across = this.tmpV3b.set(1, 0, 0).applyQuaternion(this.camera.quaternion);
+    for (const o of this.objects) {
+      if (!o.built.fit) continue;
+      const c = this.tmpV3.set(o.home.x, o.built.top * 0.5, o.home.y);
+      const e = c.clone().addScaledVector(across, o.built.radius * o.scale).project(this.camera);
+      c.project(this.camera);
+      const px = Math.hypot((e.x - c.x) * cw, (e.y - c.y) * ch) * this.pixelRatio * 1.1;
+      o.built.fit(px);
     }
     // Resizing clears the canvas, so always redraw before the browser paints.
     this.renderOnce();

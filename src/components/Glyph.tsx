@@ -12,6 +12,22 @@ export function Glyph({ id, className }: { id: PoolObjectId; className?: string 
       </svg>
     );
   }
+  if (id === 'shing-civitas') {
+    // The same baked sphere the live pool floats, so the static pool matches it.
+    return (
+      <img
+        src="/assets/shing-civitas/sphere-pool-320.webp"
+        srcSet="/assets/shing-civitas/sphere-small-160.webp 160w, /assets/shing-civitas/sphere-pool-320.webp 320w, /assets/shing-civitas/sphere-pool-640.webp 640w"
+        sizes="(max-width: 640px) 80px, 200px"
+        className={className ? `${className} glyph-sphere` : 'glyph-sphere'}
+        width={320}
+        height={320}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+      />
+    );
+  }
   if (id !== 'about') {
     const file = id === 'supplier-document-intelligence' ? 'document-ai' : id;
     return <img src={`/assets/icons/${file}.png`} className={className} width={512} height={512} alt="" aria-hidden="true" decoding="async" />;

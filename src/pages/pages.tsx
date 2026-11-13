@@ -21,12 +21,11 @@ export function Work() {
         <div className="wrap">
           <p className="eyebrow">Work</p>
           <h1>Selected work</h1>
-          <p className="page-top__question">Five projects. <em>One question:</em> does this actually help someone?</p>
+          <p className="page-top__question">Six projects. <em>One question:</em> does this actually help someone?</p>
           <p className="lead">
-            A collection of products, prototypes, and experiments. One is a live independent venture, another is an
-            open-source desktop tool, two grew out of enterprise requirements, and one is an ongoing research
-            intelligence experiment. These five projects reflect the problems I've tried to understand, the trade-offs
-            I've made, and the software I've learned to build.
+            Products first, research below. A live independent venture, an open-source desktop tool and two prototypes
+            that grew out of enterprise requirements sit above a research-intelligence workbench and an independent study
+            of a simulated society. Each one taught me something about the problem, the trade-offs and the software.
           </p>
           <div className="filters" role="group" aria-label="Filter projects" data-filters hidden>
             {filterLabels.map((f) => (
@@ -35,7 +34,7 @@ export function Work() {
               </button>
             ))}
             <span className="filters__count" aria-live="polite" data-filter-count>
-              5 projects
+              6 projects
             </span>
           </div>
         </div>
@@ -43,7 +42,7 @@ export function Work() {
       <div className="wrap">
         <ul className="cards" data-filter-list>
           {projects.map((p) => (
-            <li key={p.slug} data-groups={p.filters.join(' ')} style={p.featured ? { gridColumn: '1 / -1' } : undefined} data-reveal>
+            <li key={p.slug} data-groups={p.filters.join(' ')} style={p.featured || p.slug === 'shing-civitas' ? { gridColumn: '1 / -1' } : undefined} data-reveal>
               <ProjectCard project={p} headingLevel={2} />
             </li>
           ))}

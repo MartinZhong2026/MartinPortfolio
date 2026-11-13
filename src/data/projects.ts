@@ -1,19 +1,22 @@
 /**
- * The exact five-project roster. Order matters: Adapt to China is the flagship
- * and is always first. Do not add a sixth entry.
+ * The six-project roster. Order matters: Adapt to China is the product flagship
+ * and is always first; SHING CIVITAS, the research flagship, is always last
+ * (its wide card closes the Work page, and its Next link returns to the start).
  */
 export type ProjectSlug =
   | 'adapt-to-china'
   | 'meetfolio'
   | 'abtrace'
   | 'supplier-document-intelligence'
-  | 'fanscope';
+  | 'fanscope'
+  | 'shing-civitas';
 
 export type StatusLabel =
   | 'Live independent product'
   | 'Open-source desktop project'
   | 'Client prototype'
-  | 'Research-stage project';
+  | 'Research-stage project'
+  | 'Independent research project';
 
 export type FilterGroup = 'independent' | 'open-source' | 'client' | 'research';
 
@@ -138,6 +141,24 @@ export const projects: Project[] = [
     objectName: 'Teal FanScope research app icon',
     seoDescription:
       'FanScope: a research-stage workbench for exploring journal patterns, research methods, and data provenance — with honest coverage limits.',
+  },
+  {
+    slug: 'shing-civitas',
+    title: 'SHING CIVITAS',
+    poolLabel: 'SHING CIVITAS',
+    caption: 'A simulated society sealed in glass, built to tell decisions from rules.',
+    summary:
+      "An independent research project: a small artificial society used as a laboratory to test whether social outcomes come from residents' decisions or from rules the researcher wrote.",
+    tags: ['Research', 'AI Agents', 'Simulation'],
+    status: 'Independent research project',
+    category: 'Independent research · Simulation and observation tools',
+    period: '2026 – Present',
+    filters: ['independent', 'research'],
+    accent: '#2b7fa8',
+    accentInk: '#0b2a44',
+    objectName: 'Glass sphere holding a miniature forest island',
+    seoDescription:
+      'SHING CIVITAS: an independent research project that uses a small artificial society to test whether social outcomes come from residents’ decisions or from built-in rules.',
   },
 ];
 

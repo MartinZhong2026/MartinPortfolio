@@ -3723,3 +3723,329 @@ html:lang(zh) .pool__status { max-width: 28em; }
   .pool:not(.pool--live) a[href$='/about/'] .pool-obj__label { top: -13px; left: calc(var(--r) + 34px); }
   .pool:not(.pool--live) a[href$='/life/'] .pool-obj__label { top: -11px; left: calc(var(--r) + 28px); }
 }
+
+/* ===================================================================== SHING CIVITAS
+ * A standalone stage in deep water blue, in two screens: the experiment and the
+ * vision. The page is one static document; `html.sc-reading` restyles it as
+ * plain text on paper. */
+.page-sc {
+  --sc-deep: #06192c;
+  --sc-deep-2: #0b2a44;
+  --sc-pool: #14506e;
+  --sc-mist: #a9cfdc;
+  --sc-paper: #f6f2ea;
+  --sc-cyan: #9fe3ee;
+  --sc-amber: #e9a030;
+  --sc-text: #d3e6ec;
+  --sc-line: rgba(169, 207, 220, 0.22);
+  background: var(--sc-deep);
+  color: var(--sc-paper);
+}
+.page-sc::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(103deg, rgba(120, 200, 225, 0.035) 0 2px, transparent 2px 90px),
+    radial-gradient(500px 300px at 30% 0%, rgba(150, 225, 240, 0.08), transparent 70%),
+    radial-gradient(1100px 700px at 68% 38%, var(--sc-pool) 0%, rgba(20, 80, 110, 0) 62%),
+    radial-gradient(900px 500px at 10% 110%, #0d3a52 0%, rgba(13, 58, 82, 0) 60%),
+    linear-gradient(180deg, var(--sc-deep-2) 0%, var(--sc-deep) 100%);
+}
+.page-sc main { position: relative; }
+.page-sc .skip { background: var(--sc-paper); color: var(--ink); }
+
+/* Top bar: back to the pool, the two screens, reading mode, language. */
+.sc-top {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 26px 48px;
+  pointer-events: none;
+}
+.sc-top > * { pointer-events: auto; }
+.sc-pill {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(246, 242, 234, 0.1);
+  border: 1px solid var(--sc-line);
+  color: var(--sc-paper);
+  font: 14px/1.4 var(--font-body);
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.sc-pill:hover { background: rgba(246, 242, 234, 0.18); }
+.sc-steps {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(11, 42, 68, 0.72);
+  border: 1px solid var(--sc-line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.sc-steps a {
+  padding: 8px 22px;
+  border-radius: 999px;
+  font: 15px/1.3 var(--font-body);
+  color: var(--sc-mist);
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s;
+}
+.sc-steps a:hover { color: var(--sc-paper); }
+.sc-steps a[aria-current] { background: var(--sc-paper); color: var(--ink); }
+.sc-top__end { justify-self: end; display: flex; align-items: center; gap: 10px; }
+.sc-mode {
+  border: 1px solid var(--sc-line);
+  background: rgba(11, 42, 68, 0.6);
+  color: var(--sc-mist);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: 13px/1.3 var(--font-body);
+  cursor: pointer;
+}
+.sc-mode:hover, .sc-mode[aria-pressed='true'] { color: var(--sc-paper); border-color: rgba(246, 242, 234, 0.5); }
+.page-sc .language-switch { color: var(--sc-mist); }
+.page-sc .language-switch a[aria-current] { color: var(--sc-paper); }
+.page-sc :focus-visible { outline: 2px solid var(--sc-cyan); outline-offset: 3px; }
+
+/* Shared type */
+.scv { position: relative; overflow-x: clip; }
+.sc-act { position: relative; padding: 104px 72px 56px; }
+.sc-display { font-family: var(--font-display); font-weight: 400; line-height: 0.92; letter-spacing: 0.005em; color: var(--sc-paper); margin: 0; }
+.sc-display--md { font-size: clamp(40px, 4.2vw, 60px); }
+.sc-script { font-family: var(--font-editorial); color: var(--sc-cyan); line-height: 1.15; margin: 0; font-weight: 400; }
+.sc-body { font: 17px/1.65 var(--font-body); color: var(--sc-text); max-width: 34em; margin: 0; }
+.sc-mono { font: 12.5px/1.6 var(--font-mono); color: var(--sc-mist); margin: 0; }
+.sc-tag { display: inline-block; font: 11px/1.4 var(--font-label); letter-spacing: 0.12em; color: #7fc7d8; margin: 0; }
+.sc-eyebrow { font: 13px/1.4 var(--font-label); letter-spacing: 0.12em; color: #7fc7d8; margin: 0 0 14px; }
+.sc-num { font: 600 30px/1.1 var(--font-mono); color: #ffd48a; letter-spacing: -0.01em; }
+.sc-ci { font: 13px/1.5 var(--font-mono); color: var(--sc-mist); margin: 0; }
+.sc-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--sc-amber); margin-right: 8px; box-shadow: 0 0 10px var(--sc-amber); vertical-align: 1px; }
+.sc-card {
+  border-radius: 16px;
+  background: rgba(6, 25, 44, 0.62);
+  border: 1px solid var(--sc-line);
+  padding: 16px 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.scv .ext { font-size: 0.85em; opacity: 0.8; }
+.scv .status--study { color: var(--sc-cyan); }
+.sc-glow { position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, rgba(110, 215, 235, 0.3), transparent 65%); filter: blur(10px); }
+
+/* Screen 1: the experiment */
+.sc-experiment { min-height: 100svh; display: flex; flex-direction: column; gap: 12px; padding-top: 96px; }
+.sc-experiment__head { text-align: center; display: grid; justify-items: center; gap: 8px; }
+.sc-experiment__head .sc-display { font-size: clamp(42px, 4.4vw, 64px); }
+.sc-experiment__head .sc-script { font-size: clamp(24px, 2.4vw, 34px); }
+.sc-experiment__head .sc-body { max-width: 680px; color: #c6dde5; font-size: 16px; }
+.sc-twin { display: grid; grid-template-columns: minmax(0, 1fr) 200px minmax(0, 1fr); align-items: center; gap: 24px; max-width: 1240px; margin: 0 auto; width: 100%; }
+.sc-twin__world { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.sc-short { display: none; }
+.sc-twin__sphere { position: relative; width: min(100%, 380px, calc(100svh - 570px)); min-width: 240px; }
+.sc-twin__sphere::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(110, 215, 235, 0.3), transparent 65%); filter: blur(10px); }
+.sc-twin__sphere img { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 34px 44px rgba(0, 10, 30, 0.55)); transition: filter 0.6s var(--ease); }
+.sc-twin__world.is-off img { filter: saturate(0.3) brightness(0.88) drop-shadow(0 34px 44px rgba(0, 10, 30, 0.55)); }
+.sc-twin__arcs { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sc-twin__arcs g { opacity: 0; transition: opacity 0.5s; }
+.sc-twin__arcs g.is-shown { opacity: 1; }
+.sc-twin__arcs path { fill: none; stroke: #ffc766; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 2 7; }
+.sc-twin__arcs circle { fill: #ffd48a; }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-twin__arcs g.is-shown path { animation: sc-flow 2.4s linear infinite; }
+}
+@keyframes sc-flow { to { stroke-dashoffset: -18; } }
+.sc-pill-state { display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 999px; font: 15px/1.3 var(--font-body); background: rgba(233, 160, 48, 0.16); border: 1px solid var(--sc-amber); color: #ffd48a; text-align: center; }
+.sc-pill-state--off { background: rgba(169, 207, 220, 0.1); border-color: var(--sc-line); color: var(--sc-mist); }
+.sc-twin__control { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.sc-switch {
+  position: relative;
+  width: 118px;
+  height: 56px;
+  border-radius: 30px;
+  background: rgba(246, 242, 234, 0.12);
+  border: 1px solid var(--sc-line);
+  cursor: pointer;
+  touch-action: pan-y;
+  padding: 0;
+}
+.sc-switch[aria-checked='true'] { background: rgba(233, 160, 48, 0.4); border-color: var(--sc-amber); }
+.sc-switch:disabled { cursor: default; }
+.sc-switch__knob { position: absolute; top: 5px; left: 5px; width: 44px; height: 44px; border-radius: 50%; background: var(--sc-paper); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); transition: transform 0.22s var(--ease); }
+.sc-switch[aria-checked='true'] .sc-switch__knob { transform: translateX(62px); }
+.sc-twin__hint { margin: 0; display: grid; gap: 2px; font: 14px/1.5 var(--font-body); color: var(--sc-mist); }
+.sc-twin__hint b { color: #ffd48a; font-weight: 400; }
+.sc-twin__status { margin: 0; font: 12px/1.5 var(--font-mono); color: var(--sc-mist); min-height: 3em; }
+.sc-twin__legend { grid-column: 1 / -1; text-align: center; margin: 0; font: 12px/1.5 var(--font-mono); color: var(--sc-mist); display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.sc-results { display: grid; grid-template-columns: 0.7fr 1fr 1fr; gap: 32px; align-items: center; padding: 18px 30px; max-width: 1180px; margin: 4px auto 0; width: 100%; }
+.sc-results p { margin: 0; }
+.sc-results__meta { display: grid; gap: 4px; }
+.sc-results__line { font: 16px/1.4 var(--font-body); color: var(--sc-paper); }
+.sc-results__line .sc-num { margin-right: 6px; }
+.sc-verdict { text-align: center; font-size: clamp(19px, 1.7vw, 24px); margin: 6px auto 0; max-width: 34em; }
+.sc-down { align-self: center; display: inline-flex; gap: 8px; color: var(--sc-mist); font: 14px/1.4 var(--font-body); text-decoration: none; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--sc-line); }
+.sc-down:hover { color: var(--sc-paper); border-color: rgba(246, 242, 234, 0.45); }
+
+/* Screen 2: the vision */
+.sc-vision { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: 'visual text' 'end end'; gap: 40px 64px; align-items: start; min-height: 100svh; padding-top: 120px; }
+.sc-vision__visual { grid-area: visual; display: grid; gap: 18px; justify-items: center; }
+.sc-vision__sphere { position: relative; margin: 0; width: min(100%, 560px); }
+.sc-vision__sphere img { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 40px 50px rgba(0, 10, 30, 0.55)); }
+.sc-vision__sphere figcaption { position: absolute; right: 9%; bottom: 7%; padding: 2px 8px; border-radius: 6px; background: rgba(6, 25, 44, 0.55); }
+.sc-specimen { width: min(100%, 420px); padding: 12px 18px; }
+.sc-specimen__facts { margin-top: 6px; color: var(--sc-text); }
+.sc-specimen__note { margin-top: 6px; font-size: 11.5px; }
+.sc-vision__text { grid-area: text; }
+.sc-vision__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 18px; }
+.sc-vision__chips .sc-eyebrow { margin: 0; }
+.sc-vision__text .sc-body { margin-top: 24px; }
+.sc-vision__aim { font-size: clamp(20px, 1.8vw, 26px); margin-top: 22px; max-width: 24em; }
+.sc-stats { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.sc-stats li { border-radius: 16px; border: 1px solid var(--sc-line); background: rgba(6, 25, 44, 0.55); padding: 18px 18px 16px; display: grid; gap: 6px; align-content: start; }
+.sc-stats b { font: 600 clamp(30px, 2.8vw, 40px)/1 var(--font-mono); color: #ffd48a; letter-spacing: -0.02em; }
+.sc-stats span { font: 14px/1.45 var(--font-body); color: var(--sc-text); }
+.sc-novel__title { font: 600 20px/1.3 var(--font-serif); color: var(--sc-paper); margin: 38px 0 14px; }
+.sc-novel { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+.sc-novel li { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--sc-line); }
+.sc-novel b { font: 17px/1.35 var(--font-body); color: var(--sc-paper); }
+.sc-novel span { font: 15px/1.55 var(--font-body); color: #b9d3dc; }
+.sc-end { grid-area: end; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 22px 32px; align-items: start; padding-top: 12px; }
+.sc-status { border-radius: 18px; background: rgba(246, 242, 234, 0.96); color: var(--ink); padding: 28px 30px; }
+.sc-status h2 { font: 600 26px/1.25 var(--font-serif); margin: 0 0 10px; color: var(--ink); }
+.sc-status h2 strong { font-weight: inherit; }
+.sc-status p { font: 15px/1.65 var(--font-body); color: #27415e; margin: 0; }
+.sc-status .sc-status__role { margin-top: 12px; font-size: 13.5px; color: #42566a; }
+.sc-status__role b { font-weight: 400; color: var(--ink); margin-right: 6px; }
+.sc-exits { display: flex; flex-direction: column; gap: 12px; }
+.sc-exit { display: flex; justify-content: space-between; align-items: center; gap: 6px 16px; flex-wrap: wrap; padding: 18px 22px; border-radius: 16px; border: 1px solid var(--sc-line); background: rgba(6, 25, 44, 0.55); color: var(--sc-paper); text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+.sc-exit:hover { border-color: rgba(246, 242, 234, 0.5); background: rgba(11, 42, 68, 0.8); }
+.sc-exit b { font: 17px/1.3 var(--font-body); }
+.sc-exit > span { font: 13px/1.4 var(--font-mono); color: var(--sc-mist); }
+.sc-next { grid-column: 2; justify-self: end; display: inline-flex; gap: 8px; color: var(--sc-cyan); font: 16px/1.4 var(--font-body); text-decoration: none; }
+.sc-next:hover { text-decoration: underline; }
+.page-sc .site-footer { margin-top: 0; border-top-color: var(--sc-line); color: var(--sc-mist); }
+.page-sc .site-footer a { color: var(--sc-mist); }
+
+/* Phones: spheres bleed off the edge; actions stack. */
+@media (max-width: 760px) {
+  .sc-top { grid-template-columns: auto 1fr; grid-template-rows: auto auto; padding: 16px 14px; gap: 8px; }
+  .sc-pill { padding: 7px 12px; font-size: 13px; }
+  .sc-steps { justify-self: end; }
+  .sc-steps a { padding: 7px 14px; font-size: 13px; }
+  .sc-top__end { grid-column: 1 / -1; gap: 6px; transition: opacity 0.25s; }
+  .sc-top__end .language-switch { background: rgba(6, 25, 44, 0.85); border-radius: 999px; padding: 0 6px; border: 1px solid var(--sc-line); }
+  .sc-mode { background: rgba(6, 25, 44, 0.85); padding: 5px 12px; font-size: 12px; }
+  html.sc-scrolled:not(.sc-reading) .sc-top__end { opacity: 0; pointer-events: none; }
+  .sc-act { padding: 112px 22px 44px; }
+  .sc-experiment { min-height: auto; }
+  .sc-experiment__head .sc-display { font-size: clamp(40px, 13vw, 56px); }
+  .sc-twin { grid-template-columns: 1fr 1fr; gap: 10px 0; }
+  .sc-twin__world:first-child { grid-column: 1 / -1; justify-self: start; width: 64%; margin-left: -8%; }
+  .sc-twin__world:nth-child(3) { grid-column: 1 / -1; justify-self: end; width: 64%; margin: -22% -8% 0 0; }
+  .sc-twin__control { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
+  .sc-twin__sphere { min-width: 0; width: 100%; }
+  .sc-pill-state { font-size: 13px; padding: 7px 14px; }
+  .sc-long { display: none; }
+  .sc-short { display: inline; }
+  .sc-results { grid-template-columns: 1fr; gap: 14px; padding: 14px 16px; }
+  .sc-num { font-size: 24px; }
+  .sc-vision { display: flex; flex-direction: column; gap: 28px; min-height: auto; padding-top: 72px; }
+  .sc-vision__visual { position: static; }
+  .sc-vision__sphere { width: 96vw; max-width: none; margin-left: -4vw; }
+  .sc-stats { grid-template-columns: 1fr 1fr; }
+  .sc-stats li:last-child { grid-column: 1 / -1; }
+  .sc-novel { grid-template-columns: 1fr; }
+  .sc-end { grid-template-columns: 1fr; }
+  .sc-next { grid-column: 1; justify-self: start; }
+}
+@media (max-width: 380px) {
+  .sc-top { gap: 6px; padding-inline: 10px; }
+  .sc-steps a { padding: 7px 10px; font-size: 12px; }
+  .sc-pill { padding: 7px 11px; }
+  .sc-pill__word { display: none; }
+}
+
+/* Chinese: Piedra has no CJK glyphs. The brand stays in Piedra; the rest uses Noto Serif SC. */
+html:lang(zh) .sc-experiment__head .sc-display { font-family: 'Piedra', Georgia, serif; line-height: 0.92; letter-spacing: 0.005em; }
+html:lang(zh) .scv :is(.sc-mono, .sc-ci, .sc-num, .sc-stats b, .sc-exit > span, .sc-twin__status, .sc-twin__legend) { font-family: 'JetBrains Mono', 'Noto Serif SC', 'Songti SC', serif; }
+html:lang(zh) .scv :is(.sc-body, .sc-status p, .sc-novel span) { line-height: 1.85; }
+html:lang(zh) .sc-display--md { line-height: 1.2; }
+html:lang(zh) .sc-steps a, html:lang(zh) .sc-pill, html:lang(zh) .sc-mode { font-family: 'Noto Serif SC', 'Songti SC', serif; }
+
+/* Motion: a gentle bob of the spheres. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.sc-reading) .sc-vision__sphere img { animation: sc-bob 7s ease-in-out infinite; }
+  html:not(.sc-reading) .sc-twin__sphere img { animation: sc-bob 8s ease-in-out infinite; }
+  html:not(.sc-reading) .sc-twin__world:nth-child(3) .sc-twin__sphere img { animation-delay: -3s; }
+}
+@keyframes sc-bob { 50% { transform: translateY(-8px); } }
+
+/* Reading mode: the same document as plain text on warm paper, no motion. */
+html.sc-reading .page-sc { background: var(--paper); color: var(--ink); }
+html.sc-reading .page-sc::before { display: none; }
+html.sc-reading .sc-top { position: sticky; top: 0; background: rgba(246, 242, 234, 0.95); border-bottom: 1px solid var(--line); padding-block: 12px; }
+html.sc-reading .sc-pill, html.sc-reading .sc-mode { color: var(--ink); background: #fff; border-color: var(--line-2); }
+html.sc-reading .sc-steps { background: #fff; border-color: var(--line-2); }
+html.sc-reading .sc-steps a { color: var(--ink-2); }
+html.sc-reading .sc-steps a[aria-current] { background: var(--ink); color: #fff; }
+html.sc-reading .page-sc .language-switch, html.sc-reading .page-sc .language-switch a[aria-current] { color: var(--ink); }
+html.sc-reading .page-sc .sc-top__end .language-switch { background: none; border: 0; }
+html.sc-reading .sc-top__end { position: static; }
+html.sc-reading .scv { max-width: 760px; margin: 0 auto; }
+html.sc-reading :is(.sc-act, .sc-experiment, .sc-vision, .sc-end) { display: block; min-height: 0; padding: 32px 24px; text-align: left; }
+html.sc-reading .sc-end { padding: 0; }
+html.sc-reading .sc-experiment__head { justify-items: start; text-align: left; }
+html.sc-reading :is(.sc-vision__sphere, .sc-twin__world, .sc-glow, .sc-twin__control, .sc-down) { display: none; }
+html.sc-reading .sc-vision__visual { position: static; display: block; margin-bottom: 20px; }
+html.sc-reading :is(.sc-display, .sc-script, .sc-novel__title, .sc-novel b, .sc-results__line, .sc-exit) { color: var(--ink); }
+html.sc-reading .sc-display { font-size: clamp(34px, 5.5vw, 52px); }
+html.sc-reading .sc-script { font-family: var(--font-serif); font-weight: 600; font-size: 22px; }
+html.sc-reading .sc-verdict { text-align: left; margin: 14px 0 0; }
+html.sc-reading :is(.sc-body, .sc-novel span, .sc-stats span) { color: var(--ink-2); max-width: none; }
+html.sc-reading :is(.sc-mono, .sc-ci, .sc-twin__legend, .sc-exit > span) { color: #42566a; }
+html.sc-reading :is(.sc-tag, .sc-eyebrow) { color: #0b6f86; }
+html.sc-reading :is(.sc-num, .sc-stats b) { color: var(--ink); }
+html.sc-reading :is(.sc-card, .sc-exit, .sc-stats li) { background: #fff; border-color: var(--line-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.sc-reading .sc-twin { display: block; }
+html.sc-reading .sc-twin__legend { justify-content: flex-start; }
+html.sc-reading .sc-results { grid-template-columns: 1fr; }
+html.sc-reading .sc-novel, html.sc-reading .sc-stats { grid-template-columns: 1fr; }
+html.sc-reading .sc-end > * + * { margin-top: 20px; }
+html.sc-reading .sc-status { background: var(--paper-2); }
+html.sc-reading .sc-next { color: var(--aqua-deep); }
+html.sc-reading .scv .status--study { color: #0b6f86; }
+html.sc-reading .page-sc .site-footer, html.sc-reading .page-sc .site-footer a { color: var(--ink-3); border-top-color: var(--line); }
+
+/* Work: SHING CIVITAS closes the grid as a wide research card. */
+.card--research { grid-template-columns: 1.2fr 1fr; padding: 36px; min-height: 300px; background: linear-gradient(160deg, #0b2a44, #06192c); border-color: #14506e; color: #f6f2ea; }
+.card--research .card__title { font-size: clamp(32px, 4vw, 52px); color: #f6f2ea; }
+.card--research .card__summary { color: #d3e6ec; font-size: 17px; max-width: 46ch; }
+.card--research .chip { background: rgba(246, 242, 234, 0.1); color: #d3e6ec; border-color: rgba(169, 207, 220, 0.3); }
+.card--research .card__more { color: #e9a030; }
+.card--research .status--study { color: #9fe3ee; }
+.card--research .card__art { width: 100%; height: auto; aspect-ratio: 1.6; background: radial-gradient(60% 70% at 50% 50%, #14506e, transparent 72%); border: 0; align-self: stretch; }
+.card--research .card__art img { width: auto; height: 108%; max-width: 100%; filter: drop-shadow(0 20px 26px rgba(0, 10, 30, 0.5)); }
+.card--research:hover { border-color: #2b7fa8; }
+.status--study { color: #1d6f95; }
+@media (max-width: 820px) {
+  .card--research { grid-template-columns: 1fr; padding: 26px; }
+  .card--research .card__art { order: -1; aspect-ratio: 2; }
+}
+
+/* The pool's glass sphere when the pool is static: round, and larger than a cushion. */
+.pool .pool-obj__glyph img.glyph-sphere { border-radius: 50%; filter: drop-shadow(0 12px 12px rgba(5, 65, 85, 0.28)); }
+.pool:not(.pool--live) a[href$='/shing-civitas/'] { --r: calc(var(--fw) * 0.07); }
+.next-link .card__art img.glyph-sphere, .case-hero__art img.glyph-sphere { border-radius: 50%; }

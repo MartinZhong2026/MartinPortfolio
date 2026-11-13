@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { dist, root } from './lib.mjs';
 
-const slugs = ['adapt-to-china', 'meetfolio', 'abtrace', 'supplier-document-intelligence', 'fanscope'];
+const slugs = ['adapt-to-china', 'meetfolio', 'abtrace', 'supplier-document-intelligence', 'fanscope', 'shing-civitas'];
 const allPages = ['index.html', 'work/index.html', 'about/index.html', 'life/index.html', '404.html', ...slugs.map((s) => `work/${s}/index.html`)];
 const allPublicPages = [...allPages, ...allPages.map(file => `zh/${file}`)];
 for (const route of allPublicPages) {
@@ -31,7 +31,7 @@ for (const [font, license] of [['piedra.woff2', 'Piedra-OFL.txt'], ['cherry-crea
 const atc = await readFile(join(dist, 'work/adapt-to-china/index.html'), 'utf8');
 assert(atc.length > 3000, 'Flagship case study seems incomplete');
 await stat(join(dist, 'favicon.svg'));
-console.log(`✓ ${allPublicPages.length} static HTML routes, all five project links, favicon and flagship content checked`);
+console.log(`✓ ${allPublicPages.length} static HTML routes, all six project links, favicon and flagship content checked`);
 
 // Source-backed checks: only explicitly consented, verbatim excerpts can render.
 const { build } = await import('esbuild');
@@ -91,7 +91,14 @@ for (const route of allPublicPages) {
 console.log('✓ No employer or internship references on any page');
 
 // External links: exact destinations, opening safely in a new tab.
-const external = [['work/adapt-to-china/index.html', ['https://adapttochina.com/', 'https://adapttochina.com/blog/', 'https://adapttochina.com/aichatbox']], ['work/fanscope/index.html', ['https://fanscope.pages.dev/']]];
+const external = [['work/adapt-to-china/index.html', ['https://adapttochina.com/', 'https://adapttochina.com/blog/', 'https://adapttochina.com/aichatbox']], ['work/fanscope/index.html', ['https://fanscope.pages.dev/']], ['work/shing-civitas/index.html', ['https://shingcivitas.adapttochina.com/', 'https://world.shingcivitas.adapttochina.com/']]];
+// SHING CIVITAS research guardrails: a draft about a software model, never more.
+for (const file of ['work/shing-civitas/index.html', 'zh/work/shing-civitas/index.html']) {
+  const text = plain(await readFile(join(dist, file), 'utf8'));
+  for (const banned of [/peer[- ]review/i, /\bDOI\b/, /\bP19\b/, /\bP14\b/, /Emergentia/i, /ShingCity/i, /learn(?:ed|s)? to (?:raise|parent)/i, /同行评审/, /学会(?:了)?养/]) assert(!banned.test(text), `${file} must not say ${banned}`);
+  for (const value of ['+1.425', '1.050', '1.800', '+6.125', '2.900', '10.050', '31', '40']) assert(text.includes(value), `${file} is missing the verified figure ${value}`);
+  assert(/ILLUSTRATIVE RENDER|Illustrative render|示意渲染/.test(text) && /Recorded results|记录结果/.test(text), `${file} must label renders and recorded results`);
+}
 for (const [file, urls] of external) {
   const html = await readFile(join(dist, file), 'utf8');
   for (const url of urls) {
@@ -101,7 +108,7 @@ for (const [file, urls] of external) {
     assert(/aria-label="[^"]+\(opens in a new tab\)"/.test(tag), `Link ${url} needs an accessible name that warns about the new tab`);
   }
 }
-console.log('✓ Adapt to China (3) and FanScope (1) external links: exact URLs, new tab, noopener, accessible names');
+console.log('✓ Adapt to China (3), FanScope (1) and SHING CIVITAS (2) external links: exact URLs, new tab, noopener, accessible names');
 const life = await readFile(join(dist, 'life/index.html'), 'utf8');
 for (const photo of ['salomon-city-run', 'jingan-10k', 'hong-kong-sketch', 'shanghai-run-group', 'hiking-group']) assert(life.includes(photo), `Life gallery is missing ${photo}`);
 for (const text of ['Running gives me rhythm.', 'strength training', 'Hiking takes me somewhere unfamiliar.', 'Drawing makes me pay attention.', 'Henan', 'Macau']) assert(life.includes(text), `Life copy missing: ${text}`);
