@@ -1,5 +1,6 @@
 import { Testimonial } from '../../components/Testimonial';
 import { projectBySlug } from '../../data/projects';
+import type { Locale } from '../../data/localization';
 import { CasePage, ExternalArrow, ProjectSheet, Tag, type TagKind } from '../../components/case';
 
 const p = projectBySlug('adapt-to-china');
@@ -7,6 +8,27 @@ const SITE = 'https://adapttochina.com/';
 const BLOG = 'https://adapttochina.com/blog/';
 const AI = 'https://adapttochina.com/aichatbox';
 const STORY = 'https://adapttochina.com/blog/from-social-science-to-ai-products/';
+
+const ragImages = {
+  architecture: {
+    en: '/assets/adapt/rag-v2-architecture-en.png',
+    zh: '/assets/adapt/rag-v2-architecture-zh.png',
+    width: 2240,
+    height: 1260,
+    alt: 'Adapt to China RAG architecture diagram showing knowledge preparation, task-dependent request routing, hybrid retrieval, reranking, evidence sufficiency and sourced context.',
+    label: 'Architecture design · 01–03',
+    openLabel: 'Open the RAG architecture diagram in a larger view',
+  },
+  evaluation: {
+    en: '/assets/adapt/rag-v2-evaluation-en.png',
+    zh: '/assets/adapt/rag-v2-evaluation-zh.png',
+    width: 2240,
+    height: 1260,
+    alt: 'Adapt to China RAG evaluation diagram showing retrieval gains, strategy comparison, latency trade-offs and product decisions from offline experiments.',
+    label: 'Evaluation and product decisions · 04–06',
+    openLabel: 'Open the RAG evaluation diagram in a larger view',
+  },
+} as const;
 
 const stages: { h: string; p: string; tag: [TagKind, string] }[] = [
   { h: 'Guides before features', p: 'Recurring questions became English explanations, checklists and city guidance.', tag: ['available', 'Live'] },
@@ -16,7 +38,31 @@ const stages: { h: string; p: string; tag: [TagKind, string] }[] = [
   { h: 'Human support', p: 'Scoped paid help: Chinese phone calls, research, coordination, housing search.', tag: ['human', 'Human-delivered'] },
 ];
 
-export function AdaptToChina() {
+function RagFigure({ kind, locale }: { kind: keyof typeof ragImages; locale: Locale }) {
+  const image = ragImages[kind];
+  const id = `atc-rag-${kind}-zoom`;
+  const src = locale === 'zh' ? image.zh : image.en;
+  return (
+    <>
+      <figure className="atc-rag__figure">
+        <a className="atc-rag__zoom" href={`#${id}`} aria-label={image.openLabel}>
+          <img src={src} width={image.width} height={image.height} alt={image.alt} decoding="async" loading="lazy" />
+          <span className="atc-rag__zoom-hint" aria-hidden="true">View larger ↗</span>
+        </a>
+        <figcaption>{image.label}</figcaption>
+      </figure>
+      <div className="atc-rag__lightbox" id={id} role="dialog" aria-modal="true" aria-label={image.openLabel}>
+        <a className="atc-rag__lightbox-backdrop" href="#atc-rag" aria-label="Close image preview" />
+        <div className="atc-rag__lightbox-panel">
+          <a className="atc-rag__lightbox-close" href="#atc-rag" aria-label="Close image preview">×</a>
+          <img src={src} width={image.width} height={image.height} alt={image.alt} decoding="async" />
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function AdaptToChina({ locale = 'en' }: { locale?: Locale } = {}) {
   return (
     <CasePage project={p} end={false}>
       {/* Page 1 — the project at a glance */}
@@ -103,6 +149,31 @@ export function AdaptToChina() {
             </div>
           </div>
 
+          <section className="atc-rag" id="atc-rag" aria-labelledby="atc-rag-title">
+            <div className="atc-rag__intro" data-reveal>
+              <p className="about-v6__section-label"><span>AI product design</span> / RAG V2</p>
+              <h2 id="atc-rag-title">A retrieval system designed around the user's task.</h2>
+              <p>
+                For newcomers to China, a useful AI assistant needs more than general knowledge. It needs to understand
+                different ways of asking the same question, retrieve relevant local information, recognise when information
+                may be outdated, and know when the available evidence is insufficient.
+              </p>
+              <p>I audited the existing retrieval system and designed a task-dependent RAG architecture to address these problems.</p>
+            </div>
+            <RagFigure kind="architecture" locale={locale} />
+            <p className="atc-rag__transition" data-reveal>
+              But a more sophisticated architecture does not necessarily mean a better product. I compared different
+              retrieval strategies using the same knowledge corpus and a controlled evaluation dataset, measuring both
+              retrieval quality and computational cost.
+            </p>
+            <RagFigure kind="evaluation" locale={locale} />
+            <p className="atc-rag__decision" data-reveal>
+              The experiments showed that hybrid retrieval and reranking can improve relevance, but they also introduce
+              additional latency. The key product decision was therefore not to use the most complex pipeline for every
+              question, but to choose an appropriate retrieval path based on the user's task.
+            </p>
+          </section>
+
           <div className="atc2__foot" data-reveal>
             <p className="atc2__lesson">
               “Recommendations alone are insufficient. People need a sequence of decisions, checks and handoffs — and to
@@ -114,7 +185,8 @@ export function AdaptToChina() {
               guarantee availability. AI answers and directory records need source and date checks; hospital help is
               navigation, not medical advice. Human services have an agreed scope and price, and decisions and payments
               stay with the customer. Six paid orders and about RMB 1,000 received (October 2026) are an early signal,
-              not evidence of recurring revenue or scale.
+              not evidence of recurring revenue or scale. The RAG V2 retrieval changes shown here are an offline portfolio
+              experiment, not a connection to the live AI assistant.
             </p>
             <div className="sheet__links">
               <a className="btn btn--accent" href={STORY} target="_blank" rel="noopener noreferrer" aria-label="Read the founder’s story (opens in a new tab)">

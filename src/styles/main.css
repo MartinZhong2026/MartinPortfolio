@@ -3664,7 +3664,16 @@ a.sc-link:focus-visible { outline: 3px solid var(--aqua); outline-offset: 4px; }
   white-space: nowrap;
 }
 .language-switch a { padding: 8px 5px; min-width: 24px; text-align: center; text-decoration: none; border-radius: 5px; }
-.language-switch a[lang='zh-Hans'] { font-family: 'Noto Serif SC', 'Songti SC', SimSun, serif; }
+/* Only 中文: English pages never download the full Chinese subset for this link. */
+@font-face {
+  font-family: 'Noto Serif SC Switch';
+  src: url('/fonts/noto-serif-sc-switch.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+4E2D, U+6587;
+}
+.language-switch a[lang='zh-Hans'] { font-family: 'Noto Serif SC Switch', 'Noto Serif SC', 'Songti SC', SimSun, serif; }
 .language-switch a[aria-current] { text-decoration: underline; text-underline-offset: 5px; }
 .language-switch span { opacity: .45; }
 .page-home .language-switch { background: rgba(255, 253, 248, .88); border-radius: 999px; padding: 0 5px; }
@@ -3722,6 +3731,163 @@ html:lang(zh) .pool__status { max-width: 28em; }
 @media (max-aspect-ratio: 5/6) {
   .pool:not(.pool--live) a[href$='/about/'] .pool-obj__label { top: -13px; left: calc(var(--r) + 34px); }
   .pool:not(.pool--live) a[href$='/life/'] .pool-obj__label { top: -11px; left: calc(var(--r) + 28px); }
+}
+
+/* =====================================================================
+ * Adapt to China RAG V2 case study
+ * ===================================================================== */
+.atc-rag {
+  margin-top: 54px;
+  padding-top: 54px;
+  border-top: 1px solid var(--line);
+}
+.atc-rag__intro {
+  max-width: 820px;
+  margin-bottom: 30px;
+}
+.atc-rag__intro h2 {
+  max-width: 22ch;
+  margin: 7px 0 16px;
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.12;
+}
+.atc-rag__intro > p:not(.about-v6__section-label),
+.atc-rag__transition,
+.atc-rag__decision {
+  max-width: 72ch;
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.atc-rag__figure {
+  margin: 28px 0 42px;
+}
+.atc-rag__zoom {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+  cursor: zoom-in;
+  transition: box-shadow .25s var(--ease), transform .25s var(--ease);
+}
+.atc-rag__zoom:hover {
+  box-shadow: var(--shadow-2);
+  transform: translateY(-2px);
+}
+.atc-rag__zoom img {
+  width: 100%;
+  height: auto;
+}
+.atc-rag__zoom-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 10px;
+  border: 1px solid rgba(226, 217, 201, .85);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, .9);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+.atc-rag__figure figcaption {
+  margin-top: 10px;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.atc-rag__transition {
+  margin: 0 auto 12px;
+  padding: 20px 24px;
+  border-left: 3px solid var(--coral);
+  background: rgba(255, 253, 248, .6);
+}
+.atc-rag__decision {
+  margin: 0 auto 4px;
+  padding: 20px 24px;
+  border: 1px solid color-mix(in srgb, var(--aqua) 35%, var(--line));
+  border-radius: 14px;
+  background: var(--aqua-mist);
+  color: var(--ink);
+}
+.atc-rag__lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 40px);
+  background: rgba(15, 35, 64, .82);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .2s ease, visibility .2s ease;
+}
+.atc-rag__lightbox:target {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.atc-rag__lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+}
+.atc-rag__lightbox-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  max-width: min(1600px, 96vw);
+  max-height: 92vh;
+}
+.atc-rag__lightbox-panel img {
+  width: auto;
+  max-width: 96vw;
+  height: auto;
+  max-height: 88vh;
+  border-radius: 12px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .34);
+  object-fit: contain;
+}
+.atc-rag__lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 2;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 25px;
+  line-height: 1;
+  text-decoration: none;
+}
+@media (max-width: 700px) {
+  .atc-rag { margin-top: 38px; padding-top: 38px; }
+  .atc-rag__intro h2 { font-size: clamp(28px, 8vw, 38px); }
+  .atc-rag__intro > p:not(.about-v6__section-label),
+  .atc-rag__transition,
+  .atc-rag__decision { font-size: 15px; line-height: 1.8; }
+  .atc-rag__figure { margin: 22px 0 32px; }
+  .atc-rag__zoom { border-radius: 12px; }
+  .atc-rag__zoom-hint { right: 8px; bottom: 8px; font-size: 10px; }
+  .atc-rag__transition,
+  .atc-rag__decision { padding: 16px; }
+  .atc-rag__lightbox { padding: 8px; }
+  .atc-rag__lightbox-panel { max-width: 100vw; max-height: 94vh; }
+  .atc-rag__lightbox-panel img { max-width: 100vw; max-height: 90vh; border-radius: 6px; }
+  .atc-rag__lightbox-close { top: 8px; right: 8px; }
 }
 
 /* ===================================================================== SHING CIVITAS
