@@ -30,12 +30,12 @@ export interface Route {
   render: (locale: Locale) => ReactElement;
 }
 
-const caseComponents: Record<Exclude<ProjectSlug, 'shing-civitas'>, () => ReactElement> = {
-  'adapt-to-china': AdaptToChina,
-  meetfolio: Meetfolio,
-  abtrace: AbTrace,
-  'supplier-document-intelligence': SupplierDocAI,
-  fanscope: FanScope,
+const caseComponents: Record<Exclude<ProjectSlug, 'shing-civitas'>, (locale: Locale) => ReactElement> = {
+  'adapt-to-china': (locale) => <AdaptToChina locale={locale} />,
+  meetfolio: () => <Meetfolio />,
+  abtrace: () => <AbTrace />,
+  'supplier-document-intelligence': () => <SupplierDocAI />,
+  fanscope: () => <FanScope />,
 };
 
 const englishRoutes: Route[] = [
@@ -75,7 +75,7 @@ const englishRoutes: Route[] = [
       };
     }
     const C = caseComponents[p.slug];
-    return { meta, file: `work/${p.slug}/index.html`, entry: 'site', render: () => <C /> };
+    return { meta, file: `work/${p.slug}/index.html`, entry: 'site', render: (locale) => C(locale) };
   }),
   {
     meta: {
