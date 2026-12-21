@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 
 const server = await startServer({ port: 0 });
 const origin = `http://127.0.0.1:${server.address().port}`;
-const slugs = ['adapt-to-china', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'];
+const slugs = ['adapt-to-china', 'workbuddy-quicker', 'otter-theatrics', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'];
 const places = ['about', 'life'];
 const results = [];
 let browser;
@@ -175,7 +175,7 @@ try {
   await lp.waitForFunction(()=>document.documentElement.dataset.pool==='live',null,{timeout:90000});
   await lp.waitForTimeout(2500);
   const centre=async sel=>lp.locator(sel).evaluate(el=>{const r=el.getBoundingClientRect();return{x:r.x,y:r.y};});
-  for(const [sel,url] of [['.pool__objects a[href="/work/meetfolio/"]','**/work/meetfolio/'],['.pool__objects a[href="/life/"]','**/life/'],['.pool__objects a[href="/about/"]','**/about/']]) {
+  for(const [sel,url] of [['.pool__objects a[href="/work/otter-theatrics/"]','**/work/otter-theatrics/'],['.pool__objects a[href="/work/workbuddy-quicker/"]','**/work/workbuddy-quicker/'],['.pool__objects a[href="/work/meetfolio/"]','**/work/meetfolio/'],['.pool__objects a[href="/life/"]','**/life/'],['.pool__objects a[href="/about/"]','**/about/']]) {
     const c=await centre(sel);
     await lp.mouse.move(c.x,c.y,{steps:4});
     await lp.waitForTimeout(250);
@@ -236,7 +236,7 @@ try {
   await page.locator('.pool__cta').click(); await page.waitForURL('**/work/');
   await page.locator('.cards a[href="/work/meetfolio/"]').click(); await page.waitForURL('**/work/meetfolio/');
   await page.goto(`${origin}/work/`); await page.locator('[data-filter="client"]').click();
-  assert.equal(await page.locator('[data-filter-list] > li:visible').count(),2);
+  assert.deepEqual(await page.locator('[data-filter-list] > li:visible a').evaluateAll(links => links.map(a => a.pathname)), ['/work/otter-theatrics/']);
   const response=await page.goto(`${origin}/does-not-exist/`); assert.equal(response.status(),404);
   await page.close();
   await writeFile('test-results/browser-results.json',JSON.stringify(results,null,2));

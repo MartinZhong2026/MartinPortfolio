@@ -13,7 +13,7 @@ export function copyNodes(node, visit) {
 }
 
 const files = ['index.html', 'about/index.html', 'work/index.html', 'life/index.html',
-  ...['adapt-to-china', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'].map(s => `work/${s}/index.html`), '404.html'];
+  ...['adapt-to-china', 'workbuddy-quicker', 'otter-theatrics', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'].map(s => `work/${s}/index.html`), '404.html'];
 const entries = new Map();
 for (const file of files) {
   copyNodes(parse(await readFile(`dist/${file}`, 'utf8')), (node, key) => {

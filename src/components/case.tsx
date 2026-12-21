@@ -6,6 +6,8 @@ export const statusClass = (s: StatusLabel) =>
   ({
     'Live independent product': 'status--live',
     'Open-source desktop project': 'status--oss',
+    'Client project': 'status--client',
+    'Local validation complete': 'status--study',
     'Client prototype': 'status--client',
     'Research-stage project': 'status--research',
     'Independent research project': 'status--study',

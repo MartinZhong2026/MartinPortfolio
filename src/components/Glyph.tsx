@@ -28,6 +28,11 @@ export function Glyph({ id, className }: { id: PoolObjectId; className?: string 
       />
     );
   }
+  if (id === 'workbuddy-quicker' || id === 'otter-theatrics') {
+    const keycap = id === 'workbuddy-quicker';
+    return <img src={keycap ? '/assets/icons/badge-quicker.webp' : '/assets/icons/badge-otter.webp'}
+      width={keycap ? 383 : 430} height={keycap ? 338 : 299} className={className} alt="" aria-hidden="true" />;
+  }
   if (id !== 'about') {
     const file = id === 'shingcity' ? 'badge-shingcity.webp' : id === 'sjtu-xuhui' ? 'badge-sjtu.webp' : `${id}.png`;
     return <img src={`/assets/icons/${file}`} className={className} width={512} height={512} alt="" aria-hidden="true" decoding="async" />;

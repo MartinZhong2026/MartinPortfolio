@@ -122,7 +122,7 @@ try {
   // Tap every project with a real touch, in the running pool.
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const page = await context.newPage();
-  const links = ['/work/adapt-to-china/', '/work/meetfolio/', '/work/shingcity/', '/work/sjtu-xuhui/', '/work/shing-civitas/', '/about/', '/life/'];
+  const links = ['/work/adapt-to-china/', '/work/workbuddy-quicker/', '/work/otter-theatrics/', '/work/meetfolio/', '/work/shingcity/', '/work/sjtu-xuhui/', '/work/shing-civitas/', '/about/', '/life/'];
   for (const path of links) for (const part of ['float', 'label']) {
     const href = prefix + path;
     await page.goto(origin + prefix + '/', { waitUntil: 'networkidle' });

@@ -733,8 +733,26 @@ function toyTurtle(): BuiltObject {
   };
 }
 
+// The approved badges already include the sides and lettering. Keep their full silhouette.
+function badgeFloat(name: 'quicker' | 'otter', aspect: number): BuiltObject {
+  const group = new THREE.Group();
+  const radius = 0.17;
+  const map = track(new THREE.TextureLoader().load(`/assets/icons/badge-${name}.webp`));
+  map.colorSpace = THREE.SRGBColorSpace;
+  const face = new THREE.Mesh(
+    track(new THREE.PlaneGeometry(radius * 2, radius * 2 * aspect)),
+    track(new THREE.MeshBasicMaterial({ map, transparent: true, toneMapped: false })),
+  );
+  face.rotation.x = -Math.PI / 2;
+  face.position.y = 0.036;
+  group.add(face);
+  return { group, radius, top: 0.05, mass: 1.1, maxTilt: 0.07 };
+}
+
 export const builders: Record<PoolObjectId, (locale?: Locale) => BuiltObject> = {
   'adapt-to-china': (locale) => brandFloat('adapt-to-china', locale),
+  'workbuddy-quicker': () => badgeFloat('quicker', 338 / 383),
+  'otter-theatrics': () => badgeFloat('otter', 299 / 430),
   meetfolio: (locale) => brandFloat('meetfolio', locale),
   shingcity: (locale) => brandFloat('shingcity', locale),
   'sjtu-xuhui': (locale) => brandFloat('sjtu-xuhui', locale),

@@ -38,7 +38,7 @@ try {
     console.log(`${v.name}: pool ${await page.locator('html').getAttribute('data-pool')}`);
     await page.screenshot({ path: `${out}/pool-${v.name}.png` });
     if (has('--pages')) {
-      const paths = ['about', 'work', 'life', ...(has('--cases') ? [...['adapt-to-china', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'].map(s => `work/${s}`), '404'] : [])];
+      const paths = ['about', 'work', 'life', ...(has('--cases') ? [...['adapt-to-china', 'workbuddy-quicker', 'otter-theatrics', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'].map(s => `work/${s}`), '404'] : [])];
       for (const path of paths) {
         await page.goto(`${origin}${prefix}/${path}${path === '404' ? '' : '/'}`, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('is-in')));
