@@ -23,6 +23,8 @@ export const landscapeLayout: Record<PoolObjectId, Slot> = {
   // The glass sphere holds the top-middle slot, where a duck used to paddle.
   'shing-civitas': { sx: 0.0, sy: -0.64, yaw: 0, size: 1.0 },
   meetfolio: { sx: -0.46, sy: -0.56, yaw: -0.2, size: 1.0 },
+  'workbuddy-quicker': { sx: -0.61, sy: 0.59, yaw: 0, size: 1 },
+  'otter-theatrics': { sx: -0.38, sy: 0.78, yaw: 0, size: 1 },
   // Keep the two new work floats in the established open cells so the pool
   // composition stays balanced instead of clustering both on the left.
   shingcity: { sx: 0.44, sy: -0.58, yaw: 0.16, size: 1.0 },
@@ -37,6 +39,8 @@ export const landscapeLayout: Record<PoolObjectId, Slot> = {
 // their cells, and toys keep to the gaps. Nothing here can drift into a label.
 export const portraitLayout: Record<PoolObjectId, Slot> = {
     'shing-civitas': { sx: 0.22, sy: -0.465, yaw: 0, size: 0.53, label: 'right' },
+  'workbuddy-quicker': { sx: -0.55, sy: 0.87, yaw: 0, size: 0.94, label: 'right' },
+  'otter-theatrics': { sx: 0.50, sy: -0.93, yaw: 0, size: 1, label: 'below' },
   meetfolio: { sx: -0.52, sy: -0.84, yaw: -0.16, size: 1.0, label: 'below' },
   shingcity: { sx: 0.68, sy: 0.44, yaw: -0.12, size: 0.92, label: 'left' },
     'sjtu-xuhui': { sx: -0.95, sy: 0.62, yaw: 0.12, size: 0.82, label: 'right' },

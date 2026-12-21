@@ -3,6 +3,8 @@
  */
 export type ProjectSlug =
   | 'adapt-to-china'
+  | 'workbuddy-quicker'
+  | 'otter-theatrics'
   | 'meetfolio'
   | 'shingcity'
   | 'sjtu-xuhui'
@@ -11,11 +13,13 @@ export type ProjectSlug =
 export type StatusLabel =
   | 'Live independent product'
   | 'Open-source desktop project'
+  | 'Client project'
+  | 'Local validation complete'
   | 'Client prototype'
   | 'Research-stage project'
   | 'Independent research project';
 
-export type FilterGroup = 'independent' | 'open-source' | 'research';
+export type FilterGroup = 'independent' | 'open-source' | 'client' | 'research';
 
 export interface Project {
   slug: ProjectSlug;
@@ -66,6 +70,38 @@ export const projects: Project[] = [
     },
     seoDescription:
       'How Martin Zhong founded and built Adapt to China: guides, local directories, an AI assistant, House Planner, and scoped human support for newcomers to China.',
+  },
+  {
+    slug: 'workbuddy-quicker',
+    title: 'WorkBuddy Quicker',
+    poolLabel: 'Quicker',
+    caption: 'A WorkBuddy Skill for editable Word files and fidelity checks.',
+    summary: 'I built a WorkBuddy Skill to convert Markdown into editable Word files. Two paired runs with 0.2.10-rc1 cut delivery time by 78.8% and 63.3%. Client validation is pending for the new candidate.',
+    tags: ['AI Agent', 'Word automation', 'Python'],
+    status: 'Local validation complete',
+    category: 'AI Agent',
+    period: '2026',
+    filters: ['independent'],
+    accent: '#2bb3c6',
+    accentInk: '#075367',
+    objectName: 'Quicker keycap',
+    seoDescription: 'WorkBuddy Quicker by Martin Zhong. Paired Word delivery tests, editable document samples and the local verification workflow for an independent AI agent Skill.',
+  },
+  {
+    slug: 'otter-theatrics',
+    title: 'OTTER THEATRICS',
+    poolLabel: 'Otter Theatrics',
+    caption: 'WeChat bookings and classes connected to theatre operations.',
+    summary: 'A WeChat Mini Program and operations dashboard for a Shanghai theatre. I connected tickets and check-in with membership, classes and bilingual publishing. The development build is uploaded and the dashboard and API are deployed.',
+    tags: ['WeChat', 'Operations', 'React'],
+    status: 'Client project',
+    category: 'Client project',
+    period: '2026',
+    filters: ['client'],
+    accent: '#ffcc36',
+    accentInk: '#774415',
+    objectName: 'Otter Theatrics theatre badge',
+    seoDescription: 'How Martin Zhong connected adult events, children’s courses, ticketing and day-to-day operations for Otter Theatrics in WeChat and a staff dashboard.',
   },
   {
     slug: 'meetfolio',
@@ -159,6 +195,7 @@ export const filterLabels: { id: 'all' | FilterGroup; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'independent', label: 'Independent' },
   { id: 'open-source', label: 'Open Source' },
+  { id: 'client', label: 'Client Work' },
   { id: 'research', label: 'Research' },
 ];
 

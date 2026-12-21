@@ -8,6 +8,7 @@ import type { ReactElement } from 'react';
 import { Document, type Assets, type PageMeta } from '../components/Layout';
 import { About, Home, Life, NotFound, Work } from '../pages/pages';
 import { AdaptToChina } from '../pages/cases/AdaptToChina';
+import { DeliveryCase } from '../pages/cases/DeliveryCase';
 import { Meetfolio } from '../pages/cases/Meetfolio';
 import { ShingCivitas } from '../pages/cases/ShingCivitas';
 import { PortfolioCase } from '../pages/cases/PortfolioCase';
@@ -30,6 +31,8 @@ export interface Route {
 
 const caseComponents: Partial<Record<Exclude<ProjectSlug, 'shing-civitas'>, (locale: Locale) => ReactElement>> = {
   'adapt-to-china': (locale) => <AdaptToChina locale={locale} />,
+  'workbuddy-quicker': () => <DeliveryCase slug="workbuddy-quicker" />,
+  'otter-theatrics': locale => <DeliveryCase slug="otter-theatrics" locale={locale} />,
   meetfolio: () => <Meetfolio />,
   shingcity: (locale) => <PortfolioCase kind="shingcity" locale={locale} />,
   'sjtu-xuhui': (locale) => <PortfolioCase kind="sjtu" locale={locale} />,

@@ -23,7 +23,8 @@ export function Work() {
           <h1>Selected work</h1>
           <p className="page-top__question">{projects.length} projects. <em>One question:</em> does this actually help someone?</p>
           <p className="lead">
-            Products first, research below. A live independent venture, an open-source desktop tool, an interactive film
+            Products first, research below. A live independent venture, a Word automation tool, a theatre booking system,
+            an open-source desktop tool, an interactive film
             and a campus reconstruction sit above an independent study of a simulated society. Each one taught me
             something about the problem, the trade-offs and the software.
           </p>

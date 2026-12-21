@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { dist, root } from './lib.mjs';
 
-const slugs = ['adapt-to-china', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'];
+const slugs = ['adapt-to-china', 'workbuddy-quicker', 'otter-theatrics', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'];
 const allPages = ['index.html', 'work/index.html', 'about/index.html', 'life/index.html', '404.html', ...slugs.map((s) => `work/${s}/index.html`)];
 const allPublicPages = [...allPages, ...allPages.map(file => `zh/${file}`)];
 for (const route of allPublicPages) {
@@ -31,7 +31,7 @@ for (const [font, license] of [['piedra.woff2', 'Piedra-OFL.txt'], ['cherry-crea
 const atc = await readFile(join(dist, 'work/adapt-to-china/index.html'), 'utf8');
 assert(atc.length > 3000, 'Flagship case study seems incomplete');
 await stat(join(dist, 'favicon.svg'));
-console.log(`✓ ${allPublicPages.length} static HTML routes, all five project links, favicon and flagship content checked`);
+console.log(`✓ ${allPublicPages.length} static HTML routes, all seven project links, favicon and flagship content checked`);
 
 // Source-backed checks: only explicitly consented, verbatim excerpts can render.
 const { build } = await import('esbuild');
@@ -91,7 +91,7 @@ for (const route of allPublicPages) {
 console.log('✓ No employer or internship references on any page');
 
 // External links: exact destinations, opening safely in a new tab.
-const external = [['work/adapt-to-china/index.html', ['https://adapttochina.com/', 'https://adapttochina.com/blog/', 'https://adapttochina.com/aichatbox']], ['work/shingcity/index.html', ['https://city.shingcivitas.com/']], ['work/sjtu-xuhui/index.html', ['https://sjtu.shingcivitas.com/', 'https://github.com/MartinZhong2026/SJTU-Xuhui']], ['work/shing-civitas/index.html', ['https://shingcivitas.adapttochina.com/', 'https://world.shingcivitas.adapttochina.com/']]];
+const external = [['work/workbuddy-quicker/index.html', ['https://github.com/MartinZhong2026/workbuddy-quicker']], ['work/adapt-to-china/index.html', ['https://adapttochina.com/', 'https://adapttochina.com/blog/', 'https://adapttochina.com/aichatbox']], ['work/shingcity/index.html', ['https://city.shingcivitas.com/']], ['work/sjtu-xuhui/index.html', ['https://sjtu.shingcivitas.com/', 'https://github.com/MartinZhong2026/SJTU-Xuhui']], ['work/shing-civitas/index.html', ['https://shingcivitas.adapttochina.com/', 'https://world.shingcivitas.adapttochina.com/']]];
 // SHING CIVITAS research guardrails: a draft about a software model, never more.
 for (const file of ['work/shing-civitas/index.html', 'zh/work/shing-civitas/index.html']) {
   const text = plain(await readFile(join(dist, file), 'utf8'));

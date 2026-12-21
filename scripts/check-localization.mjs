@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { root, dist } from './lib.mjs';
 
 const origin = 'https://sichengzhong.com';
-export const paths = ['/', '/about/', '/work/', '/life/', ...['adapt-to-china', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'].map(s => `/work/${s}/`), '/404'];
+export const paths = ['/', '/about/', '/work/', '/life/', ...['adapt-to-china', 'workbuddy-quicker', 'otter-theatrics', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'].map(s => `/work/${s}/`), '/404'];
 const catalogs = await Promise.all(['zh-CN', 'pool.zh-CN', 'shing.zh-CN'].map(name => readFile(join(root, `src/data/locales/${name}.json`), 'utf8').then(JSON.parse)));
 const messages = Object.assign({}, ...catalogs);
 const reviewed = new Set([...Object.values(messages), '中文', 'EN']);
@@ -48,7 +48,7 @@ for (const path of paths) {
     }
     if (node.tagName === 'a') {
       const attrs = Object.fromEntries(node.attrs.map(a => [a.name, a.value]));
-      if (attrs.href?.startsWith('/') && !attrs['data-language']) assert(attrs.href.startsWith('/zh/'), `English internal link on Chinese ${path}: ${attrs.href}`);
+      if (attrs.href?.startsWith('/') && !attrs['data-language']) assert(/^\/assets\/(otter|quicker)\/[a-z0-9-]+\.png$/.test(attrs.href) || attrs.href.startsWith('/zh/'), `English internal link on Chinese ${path}: ${attrs.href}`);
     }
   });
   const html = await readFile(join(dist, 'zh', file), 'utf8');
@@ -58,8 +58,8 @@ for (const path of paths) {
   }
 }
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
-assert.equal((sitemap.match(/<loc>/g) ?? []).length, 18);
-assert.equal((sitemap.match(/hreflang="zh-Hans"/g) ?? []).length, 18);
+assert.equal((sitemap.match(/<loc>/g) ?? []).length, 22);
+assert.equal((sitemap.match(/hreflang="zh-Hans"/g) ?? []).length, 22);
 assert(!sitemap.includes('pages.dev') && !sitemap.includes('/404'));
 assert((await readFile(join(dist, 'robots.txt'), 'utf8')).includes(`Sitemap: ${origin}/sitemap.xml`));
 for (const file of ['noto-serif-sc.woff2', 'licenses/NotoSerifSC-OFL.txt']) await stat(join(dist, 'fonts', file));

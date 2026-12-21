@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { startServer } from './serve.mjs';
 
-const paths = ['/', '/about/', '/work/', '/life/', ...['adapt-to-china', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'].map(s => `/work/${s}/`), '/404'];
+const paths = ['/', '/about/', '/work/', '/life/', ...['adapt-to-china', 'workbuddy-quicker', 'otter-theatrics', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'].map(s => `/work/${s}/`), '/404'];
 const server = await startServer({ port: 0 });
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -87,7 +87,7 @@ try {
   const staticPage = await nojs.newPage();
   for (const prefix of ['', '/zh']) {
     await staticPage.goto(origin + prefix + '/');
-    assert.equal(await staticPage.locator('.pool__objects a').count(), 7);
+    assert.equal(await staticPage.locator('.pool__objects a').count(), 9);
     for (const [place, top] of [['about', '-13px'], ['life', '-11px']]) {
       assert.equal(await staticPage.locator(`.pool__objects a[href="${prefix}/${place}/"] .pool-obj__label`).evaluate(el => getComputedStyle(el).top), top, `Static ${prefix}/${place} label placement`);
     }
