@@ -1836,7 +1836,7 @@ table.data td:first-child {
   height: auto;
 }
 
-/* Illustrative mockup frames (synthetic demo content only) */
+/* Illustrative mockup frames */
 .mock {
   position: relative;
   background: var(--card);
@@ -4215,3 +4215,47 @@ html.sc-reading .page-sc .site-footer, html.sc-reading .page-sc .site-footer a {
 .pool .pool-obj__glyph img.glyph-sphere { border-radius: 50%; filter: drop-shadow(0 12px 12px rgba(5, 65, 85, 0.28)); }
 .pool:not(.pool--live) a[href$='/shing-civitas/'] { --r: calc(var(--fw) * 0.07); }
 .next-link .card__art img.glyph-sphere, .case-hero__art img.glyph-sphere { border-radius: 50%; }
+
+/* Long-form case studies for SHINGCITY and NANYANG 1896. */
+.portfolio-long { --portfolio-paper: #f4f0e7; --portfolio-ink: #11213e; background: var(--portfolio-paper); color: var(--portfolio-ink); }
+.portfolio-long__hero { padding-top: clamp(30px, 5vw, 76px); padding-bottom: clamp(38px, 7vw, 96px); }
+.portfolio-long__hero-grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(320px, 1.12fr); gap: clamp(28px, 6vw, 88px); align-items: center; margin-top: 28px; }
+.portfolio-long__hero h1 { margin: 16px 0 14px; max-width: 12ch; font-size: clamp(44px, 7vw, 94px); line-height: .98; }
+.portfolio-long__headline { font-family: var(--font-editorial); color: var(--accent-ink, #07515b); font-size: clamp(24px, 3vw, 38px); line-height: 1.12; margin: 0 0 20px; }
+.portfolio-long__intro, .portfolio-long__measure { max-width: 66ch; font-size: 18px; line-height: 1.75; }
+.portfolio-long__hero-image { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 24px 60px rgba(17,33,62,.16); }
+.portfolio-long .meta { margin-top: 38px; }
+.portfolio-long__section { padding-top: clamp(58px, 8vw, 110px); padding-bottom: clamp(58px, 8vw, 110px); }
+.portfolio-long__section--tint { max-width: none; padding-left: max(24px, calc((100vw - 1200px) / 2)); padding-right: max(24px, calc((100vw - 1200px) / 2)); background: #e9e3d8; }
+.portfolio-long__section h2 { max-width: 18ch; margin: 8px 0 24px; font-size: clamp(32px, 5vw, 64px); line-height: 1.04; }
+.portfolio-long__columns, .tech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
+.portfolio-long__columns article, .tech-grid article { padding: 22px; border: 1px solid #d7d0c4; border-radius: 14px; background: rgba(255,255,255,.45); }
+.portfolio-long__columns h3, .tech-grid h3 { margin: 0 0 10px; font-family: var(--font-serif); font-size: 21px; }
+.portfolio-long__columns p, .tech-grid p { line-height: 1.65; margin: 0; }
+.portfolio-process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: process; }
+.portfolio-process li { padding: 16px; border-top: 2px solid var(--teal); }
+.portfolio-process strong { font-family: var(--font-serif); }
+.portfolio-process p { margin: 7px 0 0; line-height: 1.5; }
+.choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 760px; margin: 28px 0; }
+.choice-grid div { display: flex; gap: 14px; align-items: baseline; padding: 15px 18px; border: 1px solid #d7d0c4; border-radius: 12px; background: #fffaf2; }
+.choice-grid span { font-family: var(--font-mono); color: #0d8390; font-weight: 700; }
+.choice-grid p { margin: 0; line-height: 1.5; }
+.story-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 30px; max-width: 960px; margin: 0; padding-left: 1.25em; font-size: 18px; line-height: 1.55; }
+.portfolio-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 32px; }
+.portfolio-gallery figure { margin: 0; }
+.portfolio-gallery img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 14px 36px rgba(17,33,62,.13); }
+.portfolio-gallery figcaption { padding-top: 10px; font-family: var(--font-serif); line-height: 1.45; }
+.tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tech-grid__labels { color: #0d8390; font-family: var(--font-mono); font-size: 13px; margin-bottom: 10px !important; }
+.portfolio-long__role, .portfolio-long__limits { max-width: 70ch; padding: 18px 20px; border-left: 3px solid var(--teal); line-height: 1.65; }
+.portfolio-long__closing { padding: clamp(64px, 9vw, 120px) 0; background: var(--ink); color: #f4f0e7; }
+.portfolio-long__closing h2 { max-width: 16ch; margin: 12px 0 26px; font-size: clamp(34px, 5vw, 68px); line-height: 1; }
+.portfolio-long__closing .btn--ghost { color: #f4f0e7; border-color: rgba(244,240,231,.4); }
+@media (max-width: 820px) {
+  .portfolio-long__hero-grid, .portfolio-long__columns, .portfolio-process, .tech-grid { grid-template-columns: 1fr; }
+  .portfolio-long__hero-image { order: -1; }
+  .portfolio-long__hero h1 { max-width: none; }
+  .portfolio-gallery, .choice-grid, .story-directory { grid-template-columns: 1fr; }
+  .portfolio-long__intro, .portfolio-long__measure { font-size: 17px; }
+}
+

@@ -37,7 +37,7 @@ URLs, saved preferences, Chinese fonts, metadata and bilingual QA.
 - **About story.** `AboutStory` is a two-column spread: a collage of real images (`storyCollage` in `about.ts`) beside the essay. The essay is Martin's approved copy, its paragraphs set in Boogaloo, kept in `scripts/fixtures/about-story.md` and turned into `src/data/story.ts` by `scripts/gen-story.mjs`, so the page cannot drift from it. The collage grows downwards: each image takes its own row, alternates left and right, and tucks under the one above, so appending an entry to `storyCollage` reflows it without CSS changes. `tuck` raises an image into the space beside the one above. `kind` (`browser`, `phone`, `photo`, `logo`) sets its frame and width. On phones it stacks above the essay.
 - **Home call to action.** `PoolStage` renders a "Dive into my world →" link to `/work/` as a float on the water, below the name. The engine projects a fixed water point (`CTA_LANDSCAPE`, `CTA_PORTRAIT`) to screen each frame so the link follows the camera, keeps floats out of that area, and label placement avoids it. Without WebGL it sits at a fixed position in the CSS pool. The instruction line stays in the bar under the pool.
 - `src/components/case.tsx` provides the case-study building blocks used by `src/pages/cases/`.
-- Content lives in `src/data/`: `site.ts` (links, origin, roles), `projects.ts` (the six projects), `shing.ts` (SHING CIVITAS case copy), `about.ts` (strengths, Life content, photos, the About collage), `story.ts` (the About essay, generated), `testimonials.ts` (consent-gated quotes), `artifacts.ts` (optional originals).
+- Content lives in `src/data/`: `site.ts` (links, origin, roles), `projects.ts` (the five projects), `shing.ts` (SHING CIVITAS case copy), `about.ts` (strengths, Life content, photos, the About collage), `story.ts` (the About essay, generated), `testimonials.ts` (consent-gated quotes), `artifacts.ts` (optional originals).
 
 ## The pool
 
@@ -149,7 +149,7 @@ One `light` direction is used by caustics, shadows, the directional light and a 
 These are Cloudflare Pages file formats. The intended project settings are build command `npm run build`, output directory `dist`, Node 20.10 or newer. This repository holds no Cloudflare configuration, so check those settings in the Cloudflare dashboard. `scripts/serve.mjs` mimics the same routing locally, but it does not apply `_headers`.
 
 `site.origin` in `src/data/site.ts` is the confirmed canonical origin,
-`https://martin.adapttochina.com`. The build emits absolute canonical URLs,
+`https://sichengzhong.com`. The build emits absolute canonical URLs,
 reciprocal language alternates and the bilingual sitemap. See `CONTENT_TODO.md`
 for the remaining launch checklist.
 
@@ -157,8 +157,9 @@ for the remaining launch checklist.
 
 | Command | Covers |
 | --- | --- |
-| `npm test` | Types, build, and `check-content.mjs`: routes, content rules, consent, images, fonts, the About essay against its approved copy, no employer or internship references on any page, and the exact external links on Adapt to China and FanScope |
+| `npm test` | Types, build, and `check-content.mjs`: routes, content rules, consent, images, fonts, the About essay against its approved copy, no employer or internship references on any page, and the exact external links on the featured case studies |
 | `npm run test:e2e` | Chromium with software WebGL at 1440, 1024 and 390 wide: live pool, pixel checks on water colour, brightness spread (the neon guard) and the name, float hover and click, nav, one-screen Home, fonts, labels, keyboard, reduced motion, no-JS, fallback, redirects, filters, 404 |
 | `npm run test:mobile` | Overlaps of labels, floats, toys, the name and the call to action on animated frames at phone sizes, after a finger drag; a touch on every float and label; and the flicker gate. See [MOBILE_TESTING.md](MOBILE_TESTING.md) |
 | `npm run test:about` | About reading order and layout at four viewports |
 | `npm run test:v62:source` | Source-level checks of approved content |
+

@@ -29,8 +29,8 @@ export function Glyph({ id, className }: { id: PoolObjectId; className?: string 
     );
   }
   if (id !== 'about') {
-    const file = id === 'supplier-document-intelligence' ? 'document-ai' : id;
-    return <img src={`/assets/icons/${file}.png`} className={className} width={512} height={512} alt="" aria-hidden="true" decoding="async" />;
+    const file = id === 'shingcity' ? 'badge-shingcity.webp' : id === 'sjtu-xuhui' ? 'badge-sjtu.webp' : `${id}.png`;
+    return <img src={`/assets/icons/${file}`} className={className} width={512} height={512} alt="" aria-hidden="true" decoding="async" />;
   }
   return (
     <svg {...common}>

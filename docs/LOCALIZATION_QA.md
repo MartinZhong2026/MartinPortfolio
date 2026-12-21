@@ -1,7 +1,7 @@
 # Bilingual QA — 5 November 2026
 
 English remains at the existing URLs; Simplified Chinese mirrors every page under
-`/zh/`. The confirmed canonical origin is `https://martin.adapttochina.com`.
+`/zh/`. The canonical origin is `https://sichengzhong.com`.
 Implementation details and authoring rules are in [LOCALIZATION.md](LOCALIZATION.md).
 
 ## Editorial review
@@ -13,15 +13,12 @@ language, with Chinese captions and descriptions.
 
 | Pages | Review focus |
 | --- | --- |
-| Home | Floor greeting, CTA, printed lettering, all seven destinations, tooltips, loading and unavailable-device messages |
+| Home | Floor greeting, CTA, printed lettering, all six destinations, tooltips, loading and unavailable-device messages |
 | About | Nine essay paragraphs against the approved English; education dates, qualifications, both scholarships and QS 2027 rankings; contact and focus areas |
-| Work | Exactly six projects, product flagship first and SHING CIVITAS last; statuses, summaries, tags and dynamic filter counts |
+| Work | Exactly five projects, product flagship first and SHING CIVITAS last; statuses, summaries, tags and dynamic filter counts |
 | Life | Four activities, ten hiking regions, five photos, captions and June 2024 sketch date |
 | Adapt to China | Live vs testing features; 61/40/31/10 directory snapshot; six orders and about RMB 1,000, dated October 2026; both consented testimonials marked as translations; service and AI limits |
 | Meetfolio | Local-first workflow; optional AI provider; microphone-session and signed-release validation caveats |
-| AbTrace | Antibody research stages; provisional scientific rules, formal confirmation and prototype limits; invented mock data |
-| Supplier Document Intelligence | Evidence, approval and ERP draft boundaries; synthetic data; no unsupported accuracy claims or automatic transactions |
-| FanScope | Research-stage status, incomplete coverage, development dataset and recommendation limits |
 | 404 | Chinese error message, local navigation and noindex metadata |
 
 The English essay fixture, generated English story, case-study copy, five
@@ -59,3 +56,5 @@ results do not establish real-device frame rate or resolve the existing
 real-phone flicker incident. No shader, simulation, float geometry or composition
 change was made. No production deployment, merge or hosting configuration change
 is part of this work.
+
+

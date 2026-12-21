@@ -13,7 +13,7 @@ export function copyNodes(node, visit) {
 }
 
 const files = ['index.html', 'about/index.html', 'work/index.html', 'life/index.html',
-  ...['adapt-to-china', 'meetfolio', 'abtrace', 'supplier-document-intelligence', 'fanscope', 'shing-civitas'].map(s => `work/${s}/index.html`), '404.html'];
+  ...['adapt-to-china', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'].map(s => `work/${s}/index.html`), '404.html'];
 const entries = new Map();
 for (const file of files) {
   copyNodes(parse(await readFile(`dist/${file}`, 'utf8')), (node, key) => {
@@ -27,3 +27,5 @@ for (const file of files) {
 await mkdir('test-results', { recursive: true });
 await writeFile('test-results/localization-inventory.json', JSON.stringify([...entries].map(([en, pages], id) => ({ id, en, pages: [...new Set(pages)] })), null, 2));
 console.log(`${entries.size} distinct published strings → test-results/localization-inventory.json`);
+
+

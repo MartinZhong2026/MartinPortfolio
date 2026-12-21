@@ -922,16 +922,24 @@ export class PoolEngine {
       const roam = this.portrait ? 0.3 : 1;
       const homeX = o.home.x + (decor && !rm ? Math.sin(this.time * 0.13 + o.phase) * 0.2 * roam : 0);
       const homeZ = o.home.y + (decor && !rm ? Math.cos(this.time * 0.1 + o.phase * 1.7) * 0.05 * roam : 0);
-      o.vel.x += ((homeX - o.pos.x) * k - o.vel.x * c) * dt;
-      o.vel.y += ((homeZ - o.pos.y) * k - o.vel.y * c) * dt;
-      o.vel.clampLength(0, 0.85);
-      const speed = o.vel.length();
-      o.pos.addScaledVector(o.vel, dt);
-      // Toys turn to face where they are going.
-      if (decor && speed > 0.008) {
-        const turn = Math.atan2(o.vel.x, o.vel.y) - o.yaw;
-        o.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-dt * 1.2));
+      if (rm) {
+        // Reduced motion is a still composition. Keep the first-frame layout
+        // exact so DOM anchors do not drift by a sub-pixel between frames.
+        o.vel.set(0, 0);
+        o.pos.set(o.home.x, o.home.y);
+      } else {
+        o.vel.x += ((homeX - o.pos.x) * k - o.vel.x * c) * dt;
+        o.vel.y += ((homeZ - o.pos.y) * k - o.vel.y * c) * dt;
+        o.vel.clampLength(0, 0.85);
+        o.pos.addScaledVector(o.vel, dt);
+        const speed = o.vel.length();
+        // Toys turn to face where they are going.
+        if (decor && speed > 0.008) {
+          const turn = Math.atan2(o.vel.x, o.vel.y) - o.yaw;
+          o.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-dt * 1.2));
+        }
       }
+      const speed = rm ? 0 : o.vel.length();
       const target = active === o.id ? 1 : 0;
       o.hover += (target - o.hover) * (1 - Math.exp(-dt * 12));
       o.dive += ((o.diving ? 1 : 0) - o.dive) * (1 - Math.exp(-dt * 7));
