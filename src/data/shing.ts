@@ -16,7 +16,7 @@ export const shingSprites = {
 export const shingLinks = {
   research: { href: 'https://shingcivitas.adapttochina.com/', host: 'shingcivitas.adapttochina.com' },
   world: { href: 'https://world.shingcivitas.adapttochina.com/', host: 'world.shingcivitas.adapttochina.com' },
-  pool: { host: 'martin.adapttochina.com' },
+  pool: { host: 'sichengzhong.com' },
 };
 
 export const shingCopy = {
@@ -73,3 +73,4 @@ export const shingCopy = {
   role: 'Research design · simulation and observation tooling (AI-assisted development) · statistical analysis · writing',
   roleLabel: 'My role',
 };
+
