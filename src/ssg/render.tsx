@@ -9,10 +9,8 @@ import { Document, type Assets, type PageMeta } from '../components/Layout';
 import { About, Home, Life, NotFound, Work } from '../pages/pages';
 import { AdaptToChina } from '../pages/cases/AdaptToChina';
 import { Meetfolio } from '../pages/cases/Meetfolio';
-import { AbTrace } from '../pages/cases/AbTrace';
-import { SupplierDocAI } from '../pages/cases/SupplierDocAI';
-import { FanScope } from '../pages/cases/FanScope';
 import { ShingCivitas } from '../pages/cases/ShingCivitas';
+import { PortfolioCase } from '../pages/cases/PortfolioCase';
 import { TwinWorlds } from '../client/shing/TwinWorlds';
 import { PoolStage } from '../pool/PoolStage';
 import { projectBySlug, projects, type ProjectSlug } from '../data/projects';
@@ -30,12 +28,11 @@ export interface Route {
   render: (locale: Locale) => ReactElement;
 }
 
-const caseComponents: Record<Exclude<ProjectSlug, 'shing-civitas'>, (locale: Locale) => ReactElement> = {
+const caseComponents: Partial<Record<Exclude<ProjectSlug, 'shing-civitas'>, (locale: Locale) => ReactElement>> = {
   'adapt-to-china': (locale) => <AdaptToChina locale={locale} />,
   meetfolio: () => <Meetfolio />,
-  abtrace: () => <AbTrace />,
-  'supplier-document-intelligence': () => <SupplierDocAI />,
-  fanscope: () => <FanScope />,
+  shingcity: (locale) => <PortfolioCase kind="shingcity" locale={locale} />,
+  'sjtu-xuhui': (locale) => <PortfolioCase kind="sjtu" locale={locale} />,
 };
 
 const englishRoutes: Route[] = [
@@ -75,6 +72,7 @@ const englishRoutes: Route[] = [
       };
     }
     const C = caseComponents[p.slug];
+    if (!C) throw new Error(`No case component for ${p.slug}`);
     return { meta, file: `work/${p.slug}/index.html`, entry: 'site', render: (locale) => C(locale) };
   }),
   {

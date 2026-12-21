@@ -23,10 +23,11 @@ export const landscapeLayout: Record<PoolObjectId, Slot> = {
   // The glass sphere holds the top-middle slot, where a duck used to paddle.
   'shing-civitas': { sx: 0.0, sy: -0.64, yaw: 0, size: 1.0 },
   meetfolio: { sx: -0.46, sy: -0.56, yaw: -0.2, size: 1.0 },
-  abtrace: { sx: 0.44, sy: -0.58, yaw: 0.16, size: 1.0 },
-  fanscope: { sx: 0.89, sy: 0.04, yaw: 0.14, size: 1.0 },
+  // Keep the two new work floats in the established open cells so the pool
+  // composition stays balanced instead of clustering both on the left.
+  shingcity: { sx: 0.44, sy: -0.58, yaw: 0.16, size: 1.0 },
+  'sjtu-xuhui': { sx: 0.89, sy: 0.04, yaw: 0.14, size: 1.0 },
   'adapt-to-china': { sx: 0.6, sy: 0.74, yaw: -0.1, size: 1.0 },
-  'supplier-document-intelligence': { sx: -0.36, sy: 0.78, yaw: -0.14, size: 1.0 },
   about: { sx: -0.87, sy: 0.14, yaw: -0.3, size: 1.0 },
   life: { sx: -0.86, sy: 0.76, yaw: 0, size: 1.0 },
 };
@@ -35,13 +36,12 @@ export const landscapeLayout: Record<PoolObjectId, Slot> = {
 // every project owns a cell with its label pinned to one side, floats stay in
 // their cells, and toys keep to the gaps. Nothing here can drift into a label.
 export const portraitLayout: Record<PoolObjectId, Slot> = {
-  'shing-civitas': { sx: 0.14, sy: -0.465, yaw: 0, size: 0.53, label: 'right' },
+    'shing-civitas': { sx: 0.22, sy: -0.465, yaw: 0, size: 0.53, label: 'right' },
   meetfolio: { sx: -0.52, sy: -0.84, yaw: -0.16, size: 1.0, label: 'below' },
-  abtrace: { sx: 0.52, sy: -0.84, yaw: 0.16, size: 1.0, label: 'below' },
+  shingcity: { sx: 0.68, sy: 0.44, yaw: -0.12, size: 0.92, label: 'left' },
+    'sjtu-xuhui': { sx: -0.95, sy: 0.62, yaw: 0.12, size: 0.82, label: 'right' },
   about: { sx: -0.64, sy: -0.38, yaw: 0.16, size: 0.9, label: 'right' },
-  life: { sx: -0.72, sy: 0.54, yaw: 0, size: 0.8, label: 'right' },
-  fanscope: { sx: 0.7, sy: 0.5, yaw: 0.12, size: 0.96, label: 'left' },
-  'supplier-document-intelligence': { sx: -0.56, sy: 0.84, yaw: -0.1, size: 0.96, label: 'below' },
+    life: { sx: -0.95, sy: -0.32, yaw: 0, size: 0.8, label: 'left' },
   'adapt-to-china': { sx: 0.52, sy: 0.84, yaw: 0.08, size: 0.8, label: 'below' },
 };
 
@@ -50,7 +50,7 @@ export const toySlots: { landscape: Slot; portrait: Slot }[] = [
   { landscape: { sx: -0.8, sy: -0.7, yaw: 0.9, size: 1 }, portrait: { sx: 0.0, sy: -0.94, yaw: 0.9, size: 0.9 } },
   // This duck gave its top-middle slot to the glass sphere and now paddles at the bottom.
   { landscape: { sx: -0.12, sy: 0.97, yaw: -0.5, size: 1 }, portrait: { sx: -0.86, sy: 0.2, yaw: -0.5, size: 0.9 } },
-  { landscape: { sx: 0.24, sy: 0.98, yaw: 2.5, size: 1 }, portrait: { sx: 0.0, sy: 0.74, yaw: 2.5, size: 0.9 } },
+    { landscape: { sx: 0.24, sy: 0.98, yaw: 2.5, size: 1 }, portrait: { sx: 0.35, sy: 0.60, yaw: 2.5, size: 0.9 } },
   { landscape: { sx: 0.84, sy: -0.66, yaw: 1.8, size: 1 }, portrait: { sx: -0.1, sy: -0.76, yaw: 1.8, size: 0.85 } },
   { landscape: { sx: 0.88, sy: 0.5, yaw: -2.2, size: 1 }, portrait: { sx: 0.86, sy: 0.2, yaw: 1.2, size: 0.8 } },
 ];

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { dist, root } from './lib.mjs';
 
-const slugs = ['adapt-to-china', 'meetfolio', 'abtrace', 'supplier-document-intelligence', 'fanscope', 'shing-civitas'];
+const slugs = ['adapt-to-china', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'];
 const allPages = ['index.html', 'work/index.html', 'about/index.html', 'life/index.html', '404.html', ...slugs.map((s) => `work/${s}/index.html`)];
 const allPublicPages = [...allPages, ...allPages.map(file => `zh/${file}`)];
 for (const route of allPublicPages) {
@@ -31,7 +31,7 @@ for (const [font, license] of [['piedra.woff2', 'Piedra-OFL.txt'], ['cherry-crea
 const atc = await readFile(join(dist, 'work/adapt-to-china/index.html'), 'utf8');
 assert(atc.length > 3000, 'Flagship case study seems incomplete');
 await stat(join(dist, 'favicon.svg'));
-console.log(`✓ ${allPublicPages.length} static HTML routes, all six project links, favicon and flagship content checked`);
+console.log(`✓ ${allPublicPages.length} static HTML routes, all five project links, favicon and flagship content checked`);
 
 // Source-backed checks: only explicitly consented, verbatim excerpts can render.
 const { build } = await import('esbuild');
@@ -91,7 +91,7 @@ for (const route of allPublicPages) {
 console.log('✓ No employer or internship references on any page');
 
 // External links: exact destinations, opening safely in a new tab.
-const external = [['work/adapt-to-china/index.html', ['https://adapttochina.com/', 'https://adapttochina.com/blog/', 'https://adapttochina.com/aichatbox']], ['work/fanscope/index.html', ['https://fanscope.pages.dev/']], ['work/shing-civitas/index.html', ['https://shingcivitas.adapttochina.com/', 'https://world.shingcivitas.adapttochina.com/']]];
+const external = [['work/adapt-to-china/index.html', ['https://adapttochina.com/', 'https://adapttochina.com/blog/', 'https://adapttochina.com/aichatbox']], ['work/shingcity/index.html', ['https://city.shingcivitas.com/']], ['work/sjtu-xuhui/index.html', ['https://sjtu.shingcivitas.com/', 'https://github.com/MartinZhong2026/SJTU-Xuhui']], ['work/shing-civitas/index.html', ['https://shingcivitas.adapttochina.com/', 'https://world.shingcivitas.adapttochina.com/']]];
 // SHING CIVITAS research guardrails: a draft about a software model, never more.
 for (const file of ['work/shing-civitas/index.html', 'zh/work/shing-civitas/index.html']) {
   const text = plain(await readFile(join(dist, file), 'utf8'));
@@ -108,7 +108,7 @@ for (const [file, urls] of external) {
     assert(/aria-label="[^"]+\(opens in a new tab\)"/.test(tag), `Link ${url} needs an accessible name that warns about the new tab`);
   }
 }
-console.log('✓ Adapt to China (3), FanScope (1) and SHING CIVITAS (2) external links: exact URLs, new tab, noopener, accessible names');
+console.log('✓ Adapt to China (3), SHINGCITY (1) and SJTU Xuhui (2) and SHING CIVITAS (2) external links: exact URLs, new tab, noopener, accessible names');
 const life = await readFile(join(dist, 'life/index.html'), 'utf8');
 for (const photo of ['salomon-city-run', 'jingan-10k', 'hong-kong-sketch', 'shanghai-run-group', 'hiking-group']) assert(life.includes(photo), `Life gallery is missing ${photo}`);
 for (const text of ['Running gives me rhythm.', 'strength training', 'Hiking takes me somewhere unfamiliar.', 'Drawing makes me pay attention.', 'Henan', 'Macau']) assert(life.includes(text), `Life copy missing: ${text}`);
@@ -133,3 +133,5 @@ for (const slug of slugs) {
   assert.equal((html.match(/>Status &amp; limits\.</g) || []).length + (html.match(/>Status &amp; limits</g) || []).length, 1, `Expected one status/limits section: ${slug}`);
 }
 console.log('✓ All images have alt/dimensions and resolve; no editorial markers, excluded roles or unconfirmed contacts; every case has one limits section');
+
+

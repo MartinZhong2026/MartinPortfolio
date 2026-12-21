@@ -22,7 +22,7 @@ export function localizeHtml(html: string): string {
       if (['script', 'style'].includes(node.tagName)) return;
       const attr = (name: string) => node.attrs.find(a => a.name === name);
       // The hydrated island renders from the same small catalog on both sides.
-      if (['pool-island', 'sc-island'].includes(attr('id')?.value ?? '') || attr('data-language-switch')) return;
+      if (['pool-island', 'sc-island'].includes(attr('id')?.value ?? '') || attr('data-language-switch') || attr('data-locale-manual')) return;
       for (const a of node.attrs) {
         if (['alt', 'title', 'aria-label', 'placeholder'].includes(a.name) ||
             (node.tagName === 'meta' && a.name === 'content' && node.attrs.some(x => ['description', 'og:title', 'og:description'].includes(x.value)))) a.value = translate(a.value);

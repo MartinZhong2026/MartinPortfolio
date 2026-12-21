@@ -21,11 +21,11 @@ export function Work() {
         <div className="wrap">
           <p className="eyebrow">Work</p>
           <h1>Selected work</h1>
-          <p className="page-top__question">Six projects. <em>One question:</em> does this actually help someone?</p>
+          <p className="page-top__question">{projects.length} projects. <em>One question:</em> does this actually help someone?</p>
           <p className="lead">
-            Products first, research below. A live independent venture, an open-source desktop tool and two prototypes
-            that grew out of enterprise requirements sit above a research-intelligence workbench and an independent study
-            of a simulated society. Each one taught me something about the problem, the trade-offs and the software.
+            Products first, research below. A live independent venture, an open-source desktop tool, an interactive film
+            and a campus reconstruction sit above an independent study of a simulated society. Each one taught me
+            something about the problem, the trade-offs and the software.
           </p>
           <div className="filters" role="group" aria-label="Filter projects" data-filters hidden>
             {filterLabels.map((f) => (
@@ -33,9 +33,7 @@ export function Work() {
                 {f.label}
               </button>
             ))}
-            <span className="filters__count" aria-live="polite" data-filter-count>
-              6 projects
-            </span>
+            <span className="filters__count" aria-live="polite" data-filter-count>{projects.length} projects</span>
           </div>
         </div>
       </header>
@@ -126,10 +124,10 @@ export function AboutProof() {
           <span>Research & meeting desktop workspace</span>
           <span className="about-v6__proof-arrow" aria-hidden="true">↗</span>
         </a>
-        <a href="/work/abtrace/" className="about-v6__proof-item">
-          <span className="about-v6__proof-index">03 / B2B prototype</span>
-          <strong>Enterprise AI workflows</strong>
-          <span>Business discovery · Reviewable systems</span>
+        <a href="/work/shingcity/" className="about-v6__proof-item">
+          <span className="about-v6__proof-index">03 / Interactive film</span>
+          <strong>SHINGCITY</strong>
+          <span>Rule-driven stories · Real-time 3D city</span>
           <span className="about-v6__proof-arrow" aria-hidden="true">↗</span>
         </a>
       </section>

@@ -41,7 +41,7 @@ The browser scripts need Chromium once (`npx playwright install chromium`) and a
 
 ```text
 src/
-  pages/        Home, About, Work, Life, 404 and the six case studies
+  pages/        Home, About, Work, Life, 404 and the five case studies
   components/   Document layout, cards, case-study parts
   data/         All editable content
   pool/         The WebGL pool: engine, shaders, floats, layout
@@ -59,7 +59,7 @@ docs/           Architecture notes, design references, screenshots
 - `src/data/locales/`: reviewed Simplified Chinese copy, including the shared pool catalog. See [docs/LOCALIZATION.md](docs/LOCALIZATION.md) for bilingual authoring and QA.
 - `src/data/about.ts`: strengths, Life activities, photos, hiking regions and the About collage images.
 - `scripts/fixtures/about-story.md`: Martin's approved About essay. Edit it, then run `node scripts/gen-story.mjs` to regenerate `src/data/story.ts`.
-- `src/data/projects.ts`: the six projects and their card text; `src/data/shing.ts` holds the SHING CIVITAS page copy.
+- `src/data/projects.ts`: the five projects and their card text; `src/data/shing.ts` holds the SHING CIVITAS page copy.
 - `src/data/testimonials.ts`: the two authorised excerpts. `consent: false` stops one rendering.
 - `src/data/artifacts.ts`: optional medical booklet originals.
 - `src/pool/layout.ts`: where each float and toy sits, in landscape and portrait.
@@ -78,7 +78,7 @@ The build generates the `_headers` (security policy, caching) and `_redirects` f
 
 ## Before launch
 
-- `site.origin` is `https://martin.adapttochina.com`; the Cloudflare Pages URL remains accessible, with SEO metadata pointing at the preferred origin.
+- `site.origin` is `https://sichengzhong.com`; the Cloudflare Pages URL remains accessible, with SEO metadata pointing at the preferred origin.
 - Confirm third-party permission for the group photos on the Life page.
 - Unconfirmed account links stay hidden until supplied.
 - Work through [CONTENT_TODO.md](CONTENT_TODO.md).

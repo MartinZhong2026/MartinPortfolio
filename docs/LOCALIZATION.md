@@ -1,7 +1,7 @@
 # English and Simplified Chinese
 
 The same static React pages produce English at the existing URLs and Simplified
-Chinese under `/zh/`. All six project slugs are unchanged. `/zh/404.html` is the
+Chinese under `/zh/`. All five project slugs are unchanged. `/zh/404.html` is the
 nearest error page for unknown Chinese paths on Cloudflare Pages; the local
 preview server mirrors that behaviour. Both `/contact` and `/zh/contact` redirect
 to the corresponding About contact section.
@@ -65,14 +65,14 @@ so editing it cannot accidentally break it in production.
 
 ## SEO
 
-The production origin is `https://martin.adapttochina.com`, confirmed by Martin.
+The production origin is `https://sichengzhong.com`.
 Both languages have absolute self-canonicals and reciprocal `en`, `zh-Hans` and
 `x-default` links. English is the default. Titles, descriptions and Open Graph
 copy are localized, with `en_US` / `zh_CN` Open Graph locales.
 Chinese pages use a separate pool capture, `og-zh.png` (regenerate with
 `node scripts/capture-og.mjs --zh`), keeping the existing English share image.
 `sitemap.xml`
-includes 20 indexable URLs with reciprocal language alternates. The two error
+includes 18 indexable URLs with reciprocal language alternates. The two error
 pages are `noindex` and excluded from the sitemap and canonical alternates.
 The `pages.dev` deployment remains accessible and points at the preferred domain
 through metadata; no domain or hosting setting is changed by this work.
@@ -111,7 +111,7 @@ npm run capture -- --gpu --pages --cases
 npm run capture -- --gpu --pages --cases --zh --out test-results/capture-zh
 ```
 
-`check-localization` verifies all 20 documents, catalog coverage, reciprocal
+`check-localization` verifies all 20 localized documents, catalog coverage, reciprocal
 metadata, paths, status/limits, fonts, redirects and sitemap, and proves that
 unknown text and alt copy fail localization. Browser tests visit every page and
 exercise every switch at 320, 390, 820 and 1440 pixels, plus persistence, filters,

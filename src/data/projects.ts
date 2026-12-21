@@ -1,14 +1,11 @@
 /**
- * The six-project roster. Order matters: Adapt to China is the product flagship
- * and is always first; SHING CIVITAS, the research flagship, is always last
- * (its wide card closes the Work page, and its Next link returns to the start).
+ * page so the pool, Work list and case navigation share one source of truth.
  */
 export type ProjectSlug =
   | 'adapt-to-china'
   | 'meetfolio'
-  | 'abtrace'
-  | 'supplier-document-intelligence'
-  | 'fanscope'
+  | 'shingcity'
+  | 'sjtu-xuhui'
   | 'shing-civitas';
 
 export type StatusLabel =
@@ -18,7 +15,7 @@ export type StatusLabel =
   | 'Research-stage project'
   | 'Independent research project';
 
-export type FilterGroup = 'independent' | 'open-source' | 'client' | 'research';
+export type FilterGroup = 'independent' | 'open-source' | 'research';
 
 export interface Project {
   slug: ProjectSlug;
@@ -89,58 +86,43 @@ export const projects: Project[] = [
       'Meetfolio: a local-first, open-source desktop workspace for recording interviews, transcribing speech, consulting reference documents, and organizing notes.',
   },
   {
-    slug: 'abtrace',
-    title: 'AbTrace',
-    poolLabel: 'AbTrace',
-    caption: 'Turning complex R&D processes into a navigable software prototype.',
+    slug: 'shingcity',
+    title: 'SHINGCITY',
+    poolLabel: 'SHINGCITY',
+    caption: 'An immersive AI interactive film set inside a real-time 3D city.',
     summary:
-      'A scientific-workflow prototype connecting experimental stages, role-specific tasks, reviews, and traceable project changes.',
-    tags: ['B2B', 'Product Discovery', 'Workflow Design'],
-    status: 'Client prototype',
-    category: 'B2B · Client-oriented discovery and prototype',
-    period: '2026',
-    filters: ['client'],
-    accent: '#7a5ae0',
-    accentInk: '#4b31a8',
-    objectName: 'Dark-green AbTrace app icon',
-    seoDescription:
-      'AbTrace: an anonymized case study of a scientific-workflow prototype for antibody R&D teams — staged workflows, role views, reviews, and traceable changes.',
-  },
-  {
-    slug: 'supplier-document-intelligence',
-    title: 'Supplier Document Intelligence',
-    poolLabel: 'Document AI',
-    caption: 'Extract, check, review, and prepare supplier data with evidence.',
-    summary:
-      'An evidence-first workflow that turns messy quotations and specifications into reviewable procurement data and ERP drafts.',
-    tags: ['Document AI', 'Evidence', 'Human Review'],
-    status: 'Client prototype',
-    category: 'B2B · AI document-processing prototype',
-    period: '2026',
-    filters: ['client'],
-    accent: '#e9a030',
-    accentInk: '#8a5a0b',
-    objectName: 'White Document AI app icon',
-    seoDescription:
-      'Supplier Document Intelligence: an anonymized procurement-review prototype with source evidence, consistency checks, human approval, and controlled ERP drafts.',
-  },
-  {
-    slug: 'fanscope',
-    title: 'FanScope',
-    poolLabel: 'FanScope',
-    caption: 'Exploring research trends and smarter journal intelligence.',
-    summary:
-      'A research-intelligence workbench examining journal trends, methodological patterns, and source coverage across publishing systems.',
-    tags: ['Research Tech', 'Data', 'AI'],
-    status: 'Research-stage project',
-    category: 'Research intelligence · Early-stage prototype',
+      'An interactive film where viewers enter a harbour city, make choices within character rules, and see relationships and endings change.',
+    tags: ['Interactive Film', 'Three.js', 'Narrative Systems'],
+    status: 'Live independent product',
+    category: 'Independent · Interactive film and real-time 3D',
     period: '2026 – Present',
-    filters: ['research'],
-    accent: '#14928f',
-    accentInk: '#0b5c5a',
-    objectName: 'Teal FanScope research app icon',
+    filters: ['independent', 'research'],
+    accent: '#0d8390',
+    accentInk: '#07515b',
+    objectName: 'SHINGCITY badge float',
+    featured: true,
+    cardArt: { src: '/assets/shingcity/city-aerial.jpg', alt: 'SHINGCITY harbour city at daytime.', kind: 'screenshot', width: 1440, height: 900 },
     seoDescription:
-      'FanScope: a research-stage workbench for exploring journal patterns, research methods, and data provenance — with honest coverage limits.',
+      'SHINGCITY by Martin Zhong: an immersive AI interactive film in a real-time 3D harbour city, with rule-driven Stories and Life modes.',
+  },
+  {
+    slug: 'sjtu-xuhui',
+    title: 'NANYANG 1896 · SJTU Xuhui Campus Reconstruction',
+    poolLabel: 'NANYANG 1896',
+    caption: 'An interactive 3D reconstruction of Shanghai Jiao Tong University’s Xuhui campus.',
+    summary:
+      'A browser exhibition that rebuilds campus layout, architecture, trees and lighting with editable TypeScript and Three.js scene data.',
+    tags: ['Three.js', 'Open Source', '3D Reconstruction'],
+    status: 'Open-source desktop project',
+    category: 'Independent · Open-source interactive 3D exhibition',
+    period: '2026',
+    filters: ['independent', 'open-source'],
+    accent: '#d88a35',
+    accentInk: '#774415',
+    objectName: 'SJTU Xuhui miniature badge float',
+    cardArt: { src: '/assets/sjtu/campus-overview.png', alt: 'NANYANG 1896 interactive campus model overview.', kind: 'screenshot', width: 1440, height: 900 },
+    seoDescription:
+      'NANYANG 1896 is Martin Zhong’s interactive Three.js reconstruction of SJTU Xuhui Campus, with procedural buildings, scene presets and GLB export.',
   },
   {
     slug: 'shing-civitas',
@@ -177,6 +159,6 @@ export const filterLabels: { id: 'all' | FilterGroup; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'independent', label: 'Independent' },
   { id: 'open-source', label: 'Open Source' },
-  { id: 'client', label: 'Client Work' },
   { id: 'research', label: 'Research' },
 ];
+

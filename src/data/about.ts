@@ -1,6 +1,6 @@
 export const strengths = [
   { title: 'Find the real problem', description: 'Start with people, evidence and context. Discover the constraint that actually matters.', evidence: 'Housing needs become a budget, commute and service brief.', href: '/work/adapt-to-china/#journey' },
-  { title: 'Make ideas tangible', description: 'Turn ambiguous requests into something people can try, question and improve.', evidence: 'AbTrace turns a module list into role-based research tasks.', href: '/work/abtrace/' },
+  { title: 'Make ideas tangible', description: 'Turn ambiguous requests into something people can try, question and improve.', evidence: 'SHINGCITY turns a film premise into playable scenes and choices.', href: '/work/shingcity/' },
   { title: 'Build with judgment', description: 'Use AI-assisted development with sources, failure paths and explicit human review.', evidence: 'A 20-question evaluation set shaped evidence-oriented AI answers.', href: '/work/adapt-to-china/#reliability' },
   { title: 'Stay with the details', description: 'Treat installation, recovery and the handoff as part of the product.', evidence: 'Meetfolio adds model checks, repair and a Windows installer.', href: '/work/meetfolio/' },
 ];
@@ -37,7 +37,7 @@ export interface CollageItem {
 export const storyCollage: CollageItem[] = [
   { kind: 'browser', src: '/assets/adapt/live-homepage.jpg', width: 1700, height: 932, alt: 'Adapt to China homepage: “What do you need to figure out today?” with a search box and quick topics.', caption: 'Adapt to China · the live site', href: '/work/adapt-to-china/' },
   { kind: 'phone', src: '/assets/adapt/atc-ai-chat-20261027.webp', width: 900, height: 1671, alt: 'ATC AI on mobile: General and House Planner (Testing) modes, asking “What do you need help with in China?”', caption: 'The ATC AI assistant', href: '/work/adapt-to-china/' },
-  { kind: 'browser', tuck: true, src: '/assets/fanscope/research-trends-20261027.webp', width: 1660, height: 923, alt: 'FanScope desktop research-trends dashboard with papers by month, topics and research methods.', caption: 'FanScope', href: '/work/fanscope/' },
+  { kind: 'browser', tuck: true, src: '/assets/sjtu/campus-overview.png', width: 1440, height: 900, alt: 'NANYANG 1896 interactive campus reconstruction overview.', caption: 'NANYANG 1896 · SJTU Xuhui', href: '/work/sjtu-xuhui/' },
   { kind: 'photo', src: '/assets/about/hong-kong-sketch.jpg', width: 1536, height: 957, alt: 'Martin’s original ink sketch of the Hong Kong skyline at Victoria Peak in June 2024.', caption: 'My sketch · Victoria Peak', href: '/life/#gallery' },
   { kind: 'logo', src: '/assets/icons/adapt-to-china.png', width: 512, height: 512, alt: 'Adapt to China logo: the Oriental Pearl Tower and Shanghai skyline above the words Live, Learn, Belong.', caption: 'Live · Learn · Belong', href: '/work/adapt-to-china/' },
 ];

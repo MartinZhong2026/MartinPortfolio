@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 
 const server = await startServer({ port: 0 });
 const origin = `http://127.0.0.1:${server.address().port}`;
-const slugs = ['adapt-to-china', 'meetfolio', 'abtrace', 'supplier-document-intelligence', 'fanscope', 'shing-civitas'];
+const slugs = ['adapt-to-china', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'];
 const places = ['about', 'life'];
 const results = [];
 let browser;
@@ -131,7 +131,7 @@ try {
     await page.waitForFunction(()=>[...document.querySelectorAll('.story-collage img')].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:15000});
     const story=await page.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();const c=r('.story-collage'),e=r('.story-grid .about-v6__chapter-main');return{c:{x:c.x,right:c.right,y:c.y,bottom:c.bottom},e:{x:e.x,right:e.right,y:e.y},n:document.querySelectorAll('.story-collage img').length,w:innerWidth};});
     assert.equal(story.n,5,'Collage should show five real images');
-    assert.equal(await page.locator('.story-collage img[src*="fanscope"]').count(),1,'FanScope screenshot missing from the collage');
+    assert.equal(await page.locator('.story-collage img[src*="sjtu/campus-overview"]').count(),1,'SJTU overview missing from the collage');
     // Boogaloo is for the essay paragraphs alone.
     const fontOf=sel=>page.locator(sel).first().evaluate(e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/["']/g,''));
     assert.equal(await fontOf('.about-v6__story-copy p'),'Boogaloo');
@@ -180,7 +180,10 @@ try {
     await lp.mouse.move(c.x,c.y,{steps:4});
     await lp.waitForTimeout(250);
     assert.equal(await lp.locator(`${sel}.is-active`).count(),1,`Hover did not reach ${sel}`);
-    await lp.mouse.click(c.x,c.y);
+    // Buoyancy can move a live float a few pixels while the hover settles.
+    // Re-read its centre immediately before the real pointer click.
+    const clickPoint=await centre(sel);
+    await lp.mouse.click(clickPoint.x,clickPoint.y);
     await lp.waitForURL(url,{timeout:15000});
     await lp.goto(origin,{waitUntil:'networkidle'});
     await lp.waitForFunction(()=>document.documentElement.dataset.pool==='live',null,{timeout:90000});
@@ -240,3 +243,5 @@ try {
   console.log('✓ Reduced motion, keyboard, no-JS, forced-static navigation, filters and 404');
   assert(results.every(r=>r.mode==='live'),'WebGL2 unavailable: fallback checks passed, but live pool acceptance remains unverified');
 } finally { if(browser)await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+
+

@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { startServer } from './serve.mjs';
 
-const paths = ['/', '/about/', '/work/', '/life/', ...['adapt-to-china', 'meetfolio', 'abtrace', 'supplier-document-intelligence', 'fanscope', 'shing-civitas'].map(s => `/work/${s}/`), '/404'];
+const paths = ['/', '/about/', '/work/', '/life/', ...['adapt-to-china', 'meetfolio', 'shingcity', 'sjtu-xuhui', 'shing-civitas'].map(s => `/work/${s}/`), '/404'];
 const server = await startServer({ port: 0 });
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -49,10 +49,10 @@ try {
   await page.goto(origin + '/?pool=static', { waitUntil: 'networkidle' });
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
   await page.goto(origin + '/work/#main', { waitUntil: 'networkidle' });
-  await page.locator('[data-filter="client"]').click();
-  assert.equal(await page.locator('[data-language="zh"]').getAttribute('href'), '/zh/work/?filter=client#main');
+  await page.locator('[data-filter="open-source"]').click();
+  assert.equal(await page.locator('[data-language="zh"]').getAttribute('href'), '/zh/work/?filter=open-source#main');
   await page.locator('[data-language="zh"]').click();
-  await page.waitForURL(origin + '/zh/work/?filter=client#main');
+  await page.waitForURL(origin + '/zh/work/?filter=open-source#main');
   assert.equal(await page.locator('[data-filter-count]').textContent(), '2 个项目');
   await page.reload({ waitUntil: 'networkidle' });
   assert.equal(await page.locator('html').getAttribute('lang'), 'zh-Hans');
@@ -87,7 +87,7 @@ try {
   const staticPage = await nojs.newPage();
   for (const prefix of ['', '/zh']) {
     await staticPage.goto(origin + prefix + '/');
-    assert.equal(await staticPage.locator('.pool__objects a').count(), 8);
+    assert.equal(await staticPage.locator('.pool__objects a').count(), 7);
     for (const [place, top] of [['about', '-13px'], ['life', '-11px']]) {
       assert.equal(await staticPage.locator(`.pool__objects a[href="${prefix}/${place}/"] .pool-obj__label`).evaluate(el => getComputedStyle(el).top), top, `Static ${prefix}/${place} label placement`);
     }
@@ -115,3 +115,5 @@ try {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
 }
+
+

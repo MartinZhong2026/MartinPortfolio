@@ -3,9 +3,6 @@
   "Life": "生活",
   "Adapt to China": "Adapt to China",
   "Meetfolio": "Meetfolio",
-  "AbTrace": "AbTrace",
-  "Document AI": "文档 AI",
-  "FanScope": "FanScope",
   "Live independent product": "已上线的独立产品",
   "Open-source desktop project": "开源桌面工具",
   "Client prototype": "客户项目原型",
@@ -13,7 +10,6 @@
   "A real-world service and AI guide for newcomers to China.": "为初到中国的人提供生活服务与 AI 指引。",
   "An open-source workspace for interviews, transcription, and notes.": "把访谈、转写和笔记放在一起的开源工作台。",
   "Turning complex R&D processes into a navigable software prototype.": "把复杂的研发流程变成清晰、可操作的软件原型。",
-  "Extract, check, review, and prepare supplier data with evidence.": "提取、核对和审核供应商资料，每项数据都有据可查。",
   "Exploring research trends and smarter journal intelligence.": "探索研究趋势，让期刊信息更好用。",
   "Who I am, how I got here, and how to reach me.": "我的经历、想法，以及联系方式。",
   "Running, fitness, hiking, drawing, and a photo gallery.": "跑步、健身、徒步、画画，还有一些照片。",
@@ -28,5 +24,11 @@
   "About Martin": "关于我",
   "SHING CIVITAS": "SHING CIVITAS",
   "A simulated society sealed in glass, built to tell decisions from rules.": "封在玻璃球里的人工社会，用来分辨什么是居民的决定，什么是规则的结果。",
-  "Independent research project": "独立研究项目"
+  "Independent research project": "独立研究项目",
+  "SHINGCITY": "SHINGCITY",
+  "An immersive AI interactive film set inside a real-time 3D city.": "一部置身实时 3D 城市的沉浸式 AI 互动电影。",
+  "NANYANG 1896": "南洋一隅",
+  "5 projects.": "5 个项目。",
+  "5 projects": "5 个项目",
+  "An interactive 3D reconstruction of Shanghai Jiao Tong University’s Xuhui campus.": "上海交通大学徐汇校区的互动 3D 复刻。"
 }

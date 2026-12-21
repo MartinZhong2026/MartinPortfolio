@@ -98,15 +98,14 @@ function canvasTexture(width: number, height: number) {
 /* ------------------------------------------------------------- */
 /* Project cushions                                                 */
 /* ------------------------------------------------------------- */
-type BrandId = 'meetfolio' | 'abtrace' | 'document-ai' | 'fanscope' | 'adapt-to-china';
+type BrandId = 'meetfolio' | 'adapt-to-china' | 'shingcity' | 'sjtu-xuhui';
 
 /** Share of each supplied icon that holds the mark, and how much of the face it fills. */
 const FACES: Record<BrandId, { body: string; ink: string; name: string | null; crop: number; mark: number }> = {
   'adapt-to-china': { body: '#f7f2ea', ink: '#1d3a5f', name: null, crop: 1, mark: 1 },
   meetfolio: { body: '#245a47', ink: '#ffffff', name: 'Meetfolio', crop: 0.72, mark: 0.54 },
-  abtrace: { body: '#0f5c52', ink: '#ffffff', name: 'AbTrace', crop: 0.82, mark: 0.6 },
-  'document-ai': { body: '#f4f7fa', ink: '#0d2746', name: 'Document AI', crop: 0.86, mark: 0.6 },
-  fanscope: { body: '#173a63', ink: '#ffffff', name: 'FanScope', crop: 1, mark: 0.44 },
+  shingcity: { body: '#0d8390', ink: '#ffffff', name: 'SHINGCITY', crop: 1, mark: 0.7 },
+  'sjtu-xuhui': { body: '#d88a35', ink: '#17324b', name: 'NANYANG 1896', crop: 1, mark: 0.7 },
 };
 
 /** Paint the cushion's top: the brand mark, feathered into its colour, and its name. */
@@ -135,7 +134,7 @@ function paintFace(id: BrandId, c: CanvasRenderingContext2D, size: number, icon:
     o.fillStyle = feather;
     o.fillRect(0, 0, size, size);
     // Marks on a dark tile are screened on, so the tile melts into the cushion.
-    c.globalCompositeOperation = id === 'abtrace' ? 'screen' : 'source-over';
+    c.globalCompositeOperation = 'source-over';
     c.drawImage(off, 0, 0);
     c.globalCompositeOperation = 'source-over';
   }
@@ -143,7 +142,7 @@ function paintFace(id: BrandId, c: CanvasRenderingContext2D, size: number, icon:
     c.fillStyle = f.ink;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.font = `400 ${Math.round(size * 0.112)}px ${locale === 'zh' && id === 'document-ai' ? '"Noto Serif SC"' : '"Cherry Cream Soda"'}, Georgia, serif`;
+    c.font = `400 ${Math.round(size * 0.112)}px "Cherry Cream Soda", Georgia, serif`;
     c.fillText(poolText(f.name, locale), size / 2, size * 0.75, size * 0.66);
   }
 }
@@ -188,7 +187,8 @@ function brandFloat(id: BrandId, locale: Locale = 'en'): BuiltObject {
     icon = img;
     repaint();
   };
-  img.src = `/assets/icons/${id}.png`;
+  const iconFile = id === 'shingcity' ? 'badge-shingcity.webp' : id === 'sjtu-xuhui' ? 'badge-sjtu.webp' : `${id}.png`;
+  img.src = `/assets/icons/${iconFile}`;
   fontsReady(locale).then(repaint);
 
   const body = mesh(
@@ -736,9 +736,8 @@ function toyTurtle(): BuiltObject {
 export const builders: Record<PoolObjectId, (locale?: Locale) => BuiltObject> = {
   'adapt-to-china': (locale) => brandFloat('adapt-to-china', locale),
   meetfolio: (locale) => brandFloat('meetfolio', locale),
-  abtrace: (locale) => brandFloat('abtrace', locale),
-  'supplier-document-intelligence': (locale) => brandFloat('document-ai', locale),
-  fanscope: (locale) => brandFloat('fanscope', locale),
+  shingcity: (locale) => brandFloat('shingcity', locale),
+  'sjtu-xuhui': (locale) => brandFloat('sjtu-xuhui', locale),
   'shing-civitas': glassSphere,
   about: paperBoat,
   life: swimRing,
